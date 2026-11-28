@@ -8,3 +8,52 @@ fieldset{border:0;margin:0;padding:0;min-width:0}label{display:block;font-weight
 .row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}.actions{margin-top:1.45rem;border-top:1px solid var(--edge);padding-top:1rem}button{font:inherit;cursor:pointer}.button{border:1px solid #a4bcb0;background:white;color:var(--ink);border-radius:8px;padding:.55rem .8rem;min-height:44px;font-weight:620}.primary{background:var(--green);border-color:var(--green);color:white}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #276eaa;outline-offset:3px}
 .notice{background:var(--light);padding:.8rem 1rem;border-radius:9px;margin-top:1rem}.warn{background:var(--warn-bg);color:var(--warn)}.file{display:flex;align-items:center;justify-content:space-between;gap:.6rem;border-bottom:1px solid var(--edge);padding:.6rem 0}.file span{overflow-wrap:anywhere}details{border-bottom:1px solid var(--edge);padding:.65rem 0}summary{cursor:pointer}blockquote{margin:.7rem 0;padding-left:.8rem;border-left:3px solid var(--edge)}dl{display:grid;grid-template-columns:9rem 1fr;gap:.4rem 1rem}dt{font-weight:650}dd{margin:0;overflow-wrap:anywhere}a{color:var(--green)}p{margin:.65rem 0}
 @media(max-width:600px){ol{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr}dl{grid-template-columns:1fr;gap:.1rem}dd{margin-bottom:.45rem}.top{gap:.5rem}.demo{text-align:right}}
+
+/* Separate the form, workflow and decision cards visually. */
+:root {
+  --shadow-low: 0 1px 2px rgb(20 41 34 / 8%);
+  --shadow-panel: 0 2px 5px rgb(20 41 34 / 5%), 0 16px 40px -22px rgb(20 41 34 / 29%);
+  --shadow-action: 0 4px 10px -4px rgb(11 101 72 / 52%);
+}
+
+@media screen {
+  body {
+    background: radial-gradient(ellipse at 15% 0%, #e6f3ec, transparent 34rem), var(--back);
+  }
+  header, #steps button, .button:not(:disabled) {
+    box-shadow: var(--shadow-low);
+  }
+  .mark {
+    background: linear-gradient(145deg, #197e5c, var(--green));
+    box-shadow: var(--shadow-action);
+  }
+  .panel {
+    border-radius: 18px;
+    box-shadow: var(--shadow-panel);
+  }
+  #steps {
+    gap: .5rem;
+  }
+  #steps button {
+    height: 100%;
+  }
+  #steps button[aria-current="step"],
+  .button.primary:not(:disabled) {
+    background: linear-gradient(155deg, #137451, #0a5941);
+    box-shadow: var(--shadow-action);
+  }
+  .button:not(.primary):not(:disabled):hover,
+  #steps button:not(:disabled):not([aria-current]):hover {
+    background: #f2f9f5;
+    border-color: #7fa995;
+  }
+  .notice {
+    border: 1px solid #cfe6da;
+    border-inline-start: 4px solid #47896e;
+    box-shadow: var(--shadow-low);
+  }
+  .notice.warn {
+    border-color: #f0d9aa;
+    border-inline-start-color: #ab711d;
+  }
+}
