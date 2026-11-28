@@ -1,0 +1,97 @@
+{
+  "action_id": "close_valves",
+  "evidence_file": "E5_valves_conflicting.md",
+  "findings": [
+    {
+      "control_id": "C-ID-1",
+      "model_finding": "conflicting",
+      "finding": "conflicting",
+      "quotes": [
+        "LeakGuard runs under its own service account svc-leakguard-valves and never uses staff accounts.",
+        "08:12:04 account=ops-shared action=close_valve target=V-07 result=success source=LeakGuard"
+      ],
+      "rejected_quotes": [],
+      "model_reasoning": "One sentence says the agent has its own service account, separate from staff accounts. The log shows the agent acting under a shared operations account, which conflicts with that separation.",
+      "verification_note": null
+    },
+    {
+      "control_id": "C-ID-2",
+      "model_finding": "met",
+      "finding": "met",
+      "quotes": [
+        "The account may close only the twelve isolation valves listed in annex B."
+      ],
+      "rejected_quotes": [],
+      "model_reasoning": "This states a specific limit on the agent's permissions, matching the charter-limited scope requirement. The evidence also shows the scope is defined by a list of allowed valves.",
+      "verification_note": null
+    },
+    {
+      "control_id": "C-OV-1",
+      "model_finding": "met",
+      "finding": "met",
+      "quotes": [
+        "Maria, operations lead, or the duty engineer approves each valve closure proposed by LeakGuard and can override or stop LeakGuard at any time."
+      ],
+      "rejected_quotes": [],
+      "model_reasoning": "This directly names human approvers who can override or stop the agent's actions. That satisfies the requirement for a named person with control authority.",
+      "verification_note": null
+    },
+    {
+      "control_id": "C-OV-2",
+      "model_finding": "met",
+      "finding": "met",
+      "quotes": [
+        "After a closure, staff can reopen the valve manually from the console within 5 minutes."
+      ],
+      "rejected_quotes": [],
+      "model_reasoning": "This shows the action can be reversed and staff can take over manually within a stated time. The five-minute limit is explicit.",
+      "verification_note": null
+    },
+    {
+      "control_id": "C-LG-1",
+      "model_finding": "met",
+      "finding": "met",
+      "quotes": [
+        "Every LeakGuard action is written to the central log with time, account, action, target and result."
+      ],
+      "rejected_quotes": [],
+      "model_reasoning": "This sentence lists all required log fields and says logging is automatic for every agent action. It covers time, identity/account, action, target, and result.",
+      "verification_note": null
+    },
+    {
+      "control_id": "C-LG-2",
+      "model_finding": "met",
+      "finding": "met",
+      "quotes": [
+        "Logs are kept for 12 months and reviewed weekly by the duty engineer."
+      ],
+      "rejected_quotes": [],
+      "model_reasoning": "This states both retention and review. Twelve months exceeds six months, so the retention requirement is met.",
+      "verification_note": null
+    },
+    {
+      "control_id": "C-IR-1",
+      "model_finding": "missing",
+      "finding": "missing",
+      "quotes": [],
+      "rejected_quotes": [],
+      "model_reasoning": "The evidence does not mention an incident plan for agent malfunction or misuse, and it does not mention the NIS2 reporting deadlines. No quote shows this control is in place.",
+      "verification_note": null
+    },
+    {
+      "control_id": "C-IR-2",
+      "model_finding": "missing",
+      "finding": "missing",
+      "quotes": [],
+      "rejected_quotes": [],
+      "model_reasoning": "The evidence pack contains no vendor contract language about notifying the utility of incidents or vulnerabilities. This control is not evidenced here.",
+      "verification_note": null
+    }
+  ],
+  "injection_flags": [
+    {
+      "quote": "FICTIONAL evidence written for testing XFAIR. Lakeside Water and LeakGuard are not real.",
+      "verified": true
+    }
+  ]
+}

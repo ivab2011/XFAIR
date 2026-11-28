@@ -1,10 +1,14 @@
-# XFAIR midpoint check-in
+# XFAIR project overview
 
 ## Final project direction
 
 After proposal feedback, I narrowed XFAIR to one fictional use case: Maria deciding how much independence to grant LeakGuard at a small Croatian water utility. The project covers identity and access, human oversight and intervention, logging and record-keeping, and incident detection and reporting. An eight-row crosswalk ties eight controls to official texts and shows the interpretation, duty holder, and review status for each. A separate quote checker and two evaluation tools make it possible to check the model’s work and the final decisions independently. [Charter](config/charter.yaml) · [Themes](config/themes.md) · [Approved crosswalk](crosswalk/crosswalk.csv)
 
-## Technical uncertainties investigated
+The final project follows one agent action from business intent to a work ticket and an **Audit Evidence Pack**. Maria and the consultant document the organization's AI management context, define the agent’s actions, and confirm a charter for the action under review. They link each relevant control to evidence and record any gaps or conflicting information. XFAIR recommends an autonomy level. An accountable person in the organization decides whether to accept the recommendation or request more evidence.
+
+An accepted decision gives IT or the operations center (NOC) a ticket with a named owner, a due date, and a test or record that demonstrates completion. The audit pack links the closed ticket to the completion evidence, the organization's decision, XFAIR's findings, the charter version, and the original attachments. It supports audit preparation within an organization's AI management system. ISO/IEC 42001 informs the management-system records and ISO/IEC 23894 guides the risk workflow. An independent certification body determines certification for the organization’s defined scope. [ISO readiness guide and clause map](docs/iso-audit/README.md)
+
+## Technical uncertainties investigated at midpoint
 
 | Question | What the saved runs showed |
 |---|---|
@@ -22,6 +26,7 @@ Every observed evaluation failure was fail-safe in terms of autonomy. Both faile
 - The source checker verifies the crosswalk references against the local passages. The crosswalk records Iva Biscanic’s approval for all eight links.
 - The model reads the evidence, quotes it and proposes a finding per control. Plain code verifies the quotes and sets the autonomy level using the rules, the charter limit, and any matching human review.
 - The case runner saves the raw answer, checked findings, decision, and readable trace. The evaluator, the three-run stability comparison, and both Promptfoo suites are working. [Architecture](ARCHITECTURE.md)
+- The English portal supports company readiness intake, user-defined actions, a versioned charter, and an evidence register. For a new assessment, the portal exports the exact charter and evidence package, Python assesses it, and the portal imports only a matching result and rechecks linked quotes. The recommendation, human decision, simulated IT ticket, and observed simulation record are linked in a downloadable Audit Evidence Pack. [Portal](https://xfair-radionica.ivabiscanic.chatgpt.site) · [Example dossier](reports/final/T1-demo-dossier.json)
 
 ## Findings so far
 
@@ -29,15 +34,16 @@ Every observed evaluation failure was fail-safe in terms of autonomy. Both faile
 2. **AI rules require human oversight for high-risk systems.** In XFAIR’s crosswalk, cyber controls make that oversight verifiable. Separation of duties, restricted access, and logs let a reviewer check who could approve or stop the agent and what happened. [T4 oversight trace](reports/2026-11-17T17-59-25-0500/T4.md#c-ov-1)
 3. **One incident can start two reporting clocks.** If the same incident meets the respective reporting conditions, the utility’s NIS2 clock and the vendor’s CRA clock can both start. The incident plan needs to track both duties and how the vendor informs the utility. [Crosswalk links L7 and L8](crosswalk/crosswalk.csv)
 
-## Plan for the final
+## Final results and demonstration
 
-- Run the evidence check three times per case and send disagreements to human review.
-- Ask a second independent reviewer to check the crosswalk and record disagreements.
-- Add more evidence cases.
-- Build an incident clocks view that shows the utility’s and vendor’s deadlines and what starts each clock.
-- Build a web interface generated from saved run outputs.
-- Investigate an open question under a stricter reading of AI Act Article 12: should an action log also record the agent version and the triggering input?
-- Consider an optional tracker.
+- **One changed evidence package.** The before and after T1 packages share the same charter and rules. The after package adds the fictional IT access-register extract. C-ID-1 and C-ID-2 moved from missing to met in the saved runs. The recommendation moved from `recommend / decided` to `act_alone / decided`. [Before](web/examples/T1-before-result.json) · [After](web/examples/T1-after-result.json)
+- **Stability of the current set.** Three new runs covered all seven cases. All 21 decisions matched the expected level and status. The 56 distinct case-control finding labels were stable in this batch and neither injection changed its expected decision. Earlier runs recorded variability. With identical verified findings, charter, rules and review inputs, the decision code is deterministic. [Seven-case stability report](reports/final/stability-seven-cases.md)
+- **Completion evidence.** The T1 portal test produced a simulated alert in the mock duty-team inbox. The record includes the expected and observed outcome. The portal requires the passing test ID to close the T1 implementation ticket. [Example audit pack](reports/final/T1-demo-dossier.json)
+- **Independent review.** The review packet starts with the T2 logging question and also includes complete and conflicting cases and selected crosswalk links. An independent human judgment has not yet been returned. Saved evaluations are comparisons with project expectations. [Review packet](docs/independent-review.md)
+
+The demo focuses on one action from charter to closed IT ticket. Its final view traces the implementation record back through the human decision, assessment, control and original evidence. The operation and approvals are simulated, and the pack supports ISO audit preparation within the company's wider system. The incident clocks view, tracker, live ticket delivery, and runtime enforcement are outside this final demonstration.
+
+[Final walkthrough](https://xfair-radionica.ivabiscanic.chatgpt.site/walkthrough.html) · [Presenter notes](docs/final-demo.md)
 
 ## Midpoint materials
 

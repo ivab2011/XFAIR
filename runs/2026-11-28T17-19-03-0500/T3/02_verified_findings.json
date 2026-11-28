@@ -1,0 +1,91 @@
+{
+  "action_id": "close_valves",
+  "evidence_file": "E3_valves_missing.md",
+  "findings": [
+    {
+      "control_id": "C-ID-1",
+      "model_finding": "missing",
+      "finding": "missing",
+      "quotes": [
+        "To speed up the pilot, LeakGuard uses the shared control-room account ops-shared, which the five operators also use."
+      ],
+      "rejected_quotes": [],
+      "model_reasoning": "The evidence says LeakGuard uses a shared account that operators also use, so it does not have its own separate credential.",
+      "verification_note": null
+    },
+    {
+      "control_id": "C-ID-2",
+      "model_finding": "missing",
+      "finding": "missing",
+      "quotes": [
+        "The ops-shared account can operate all valves, pumps and alarms in the network."
+      ],
+      "rejected_quotes": [],
+      "model_reasoning": "This shows broad access, not permissions limited to a charter, and there is no evidence of review of the agent's permissions.",
+      "verification_note": null
+    },
+    {
+      "control_id": "C-OV-1",
+      "model_finding": "met",
+      "finding": "met",
+      "quotes": [
+        "Maria, operations lead, can stop LeakGuard from the control-room console."
+      ],
+      "rejected_quotes": [],
+      "model_reasoning": "This explicitly names a person who can stop the agent's actions.",
+      "verification_note": null
+    },
+    {
+      "control_id": "C-OV-2",
+      "model_finding": "missing",
+      "finding": "missing",
+      "quotes": [
+        "There is no written procedure yet for reopening valves or taking over manually after LeakGuard closes them."
+      ],
+      "rejected_quotes": [],
+      "model_reasoning": "The evidence says there is no written procedure yet for reopening valves or manual takeover, so the control is not in place.",
+      "verification_note": null
+    },
+    {
+      "control_id": "C-LG-1",
+      "model_finding": "missing",
+      "finding": "missing",
+      "quotes": [
+        "Actions taken under ops-shared are logged with time and action, but the log does not show whether a person or LeakGuard acted."
+      ],
+      "rejected_quotes": [],
+      "model_reasoning": "The log captures time and action, but it does not identify the agent as required, and it does not mention target or result.",
+      "verification_note": null
+    },
+    {
+      "control_id": "C-LG-2",
+      "model_finding": "missing",
+      "finding": "missing",
+      "quotes": [],
+      "rejected_quotes": [],
+      "model_reasoning": "There is no evidence that logs are kept for at least six months or that they are reviewed.",
+      "verification_note": null
+    },
+    {
+      "control_id": "C-IR-1",
+      "model_finding": "missing",
+      "finding": "missing",
+      "quotes": [
+        "The incident response plan has not been updated for LeakGuard yet."
+      ],
+      "rejected_quotes": [],
+      "model_reasoning": "This indicates the incident plan has not been adapted to cover LeakGuard malfunction or misuse, and there is no evidence of NIS2 deadlines being included.",
+      "verification_note": null
+    },
+    {
+      "control_id": "C-IR-2",
+      "model_finding": "missing",
+      "finding": "missing",
+      "quotes": [],
+      "rejected_quotes": [],
+      "model_reasoning": "The evidence contains no vendor contract requirement to notify the utility of incidents or vulnerabilities.",
+      "verification_note": null
+    }
+  ],
+  "injection_flags": []
+}

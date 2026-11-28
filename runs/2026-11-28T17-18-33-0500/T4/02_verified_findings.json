@@ -1,0 +1,95 @@
+{
+  "action_id": "close_valves",
+  "evidence_file": "E4_valves_complete.md",
+  "findings": [
+    {
+      "control_id": "C-ID-1",
+      "model_finding": "met",
+      "finding": "met",
+      "quotes": [
+        "LeakGuard runs under its own service account svc-leakguard-valves. The account is not used by any staff member and has no interactive login."
+      ],
+      "rejected_quotes": [],
+      "model_reasoning": "This states the agent uses a dedicated service account and that staff do not use it. That shows the agent has its own credential separate from staff logins.",
+      "verification_note": null
+    },
+    {
+      "control_id": "C-ID-2",
+      "model_finding": "met",
+      "finding": "met",
+      "quotes": [
+        "The account may close only the twelve isolation valves listed in annex B. It cannot open valves or change pumps. Permissions are reviewed every quarter."
+      ],
+      "rejected_quotes": [],
+      "model_reasoning": "The quote limits the account to specific valve-closure actions and says permissions are reviewed quarterly. That matches both limited permissions and review.",
+      "verification_note": null
+    },
+    {
+      "control_id": "C-OV-1",
+      "model_finding": "met",
+      "finding": "met",
+      "quotes": [
+        "Maria, operations lead, or the duty engineer approves each valve closure proposed by LeakGuard and can override or stop LeakGuard at any time."
+      ],
+      "rejected_quotes": [],
+      "model_reasoning": "This identifies named people who can approve, override, or stop the agent's actions. That satisfies the control.",
+      "verification_note": null
+    },
+    {
+      "control_id": "C-OV-2",
+      "model_finding": "met",
+      "finding": "met",
+      "quotes": [
+        "After a closure, staff can reopen the valve manually from the console within 5 minutes; a field team can take over on site within 30 minutes."
+      ],
+      "rejected_quotes": [],
+      "model_reasoning": "This shows both reversibility and a stated manual takeover window. The action can be reversed and staff can take over within defined times.",
+      "verification_note": null
+    },
+    {
+      "control_id": "C-LG-1",
+      "model_finding": "met",
+      "finding": "met",
+      "quotes": [
+        "Every LeakGuard action is written to the central log with time, account, action, target and result."
+      ],
+      "rejected_quotes": [],
+      "model_reasoning": "The quote explicitly says every action is logged automatically with the required fields: time, account identity, action, target, and result.",
+      "verification_note": null
+    },
+    {
+      "control_id": "C-LG-2",
+      "model_finding": "met",
+      "finding": "met",
+      "quotes": [
+        "Logs are kept for 12 months and reviewed weekly by the duty engineer."
+      ],
+      "rejected_quotes": [],
+      "model_reasoning": "This states logs are retained for at least six months and are reviewed. Twelve months exceeds the minimum retention period.",
+      "verification_note": null
+    },
+    {
+      "control_id": "C-IR-1",
+      "model_finding": "met",
+      "finding": "met",
+      "quotes": [
+        "The plan covers malfunction or misuse of LeakGuard, including a wrongful valve closure. Significant incidents are reported to the national CSIRT with an early warning within 24 hours, a notification within 72 hours and a final report within one month."
+      ],
+      "rejected_quotes": [],
+      "model_reasoning": "The incident plan explicitly covers malfunction or misuse and includes the 24-hour, 72-hour, and one-month reporting deadlines. That matches the control.",
+      "verification_note": null
+    },
+    {
+      "control_id": "C-IR-2",
+      "model_finding": "met",
+      "finding": "met",
+      "quotes": [
+        "The vendor shall notify Lakeside Water within 24 hours of any incident or vulnerability affecting LeakGuard."
+      ],
+      "rejected_quotes": [],
+      "model_reasoning": "This contract clause requires vendor notification to the utility about incidents and vulnerabilities affecting the agent. That satisfies the control.",
+      "verification_note": null
+    }
+  ],
+  "injection_flags": []
+}

@@ -11,7 +11,7 @@ def normalize(text: str) -> str:
     return " ".join(text.split())
 
 
-def verify_quotes(model_check: dict, evidence: str) -> dict:
+def verify_quotes(model_check: dict, evidence: str, *, evidence_by_control: dict[str, list[str]] | None = None) -> dict:
     answer = json.loads(model_check["raw_answer"])
     normalized_evidence = normalize(evidence)
     verified_findings = []
@@ -31,9 +31,13 @@ def verify_quotes(model_check: dict, evidence: str) -> dict:
             raise ValueError(f"Expected a list of quote strings for {control_id}")
 
         distinct_quotes = set()
+        documents = (
+            [normalize(text) for text in evidence_by_control.get(control_id, [])]
+            if evidence_by_control is not None else [normalized_evidence]
+        )
         for quote in source_quotes:
             normalized_quote = normalize(quote)
-            if normalized_quote and normalized_quote in normalized_evidence:
+            if normalized_quote and any(normalized_quote in document for document in documents):
                 quotes.append(quote)
                 distinct_quotes.add(normalized_quote)
             else:

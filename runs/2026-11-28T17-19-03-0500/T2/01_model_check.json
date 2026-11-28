@@ -1,0 +1,21 @@
+{
+  "action_id": "adjust_pump_schedules",
+  "evidence_file": "E2_pumps_partial.md",
+  "control_ids": [
+    "C-ID-1",
+    "C-ID-2",
+    "C-OV-1",
+    "C-OV-2",
+    "C-LG-1",
+    "C-LG-2",
+    "C-IR-1",
+    "C-IR-2"
+  ],
+  "model": "gpt-5.4-mini-2026-03-17",
+  "token_counts": {
+    "input": 1212,
+    "output": 547,
+    "total": 1759
+  },
+  "raw_answer": "{\"evidence_file\":\"E2_pumps_partial.md\",\"findings\":[{\"control_id\":\"C-ID-1\",\"finding\":\"met\",\"quotes\":[\"LeakGuard runs under its own service account svc-leakguard.\"],\"reasoning\":\"This sentence shows the agent has a dedicated service account separate from staff logins. It is explicit that the account is not used by any staff member.\"},{\"control_id\":\"C-ID-2\",\"finding\":\"met\",\"quotes\":[\"For pump scheduling, svc-leakguard may change schedules only for pumps at the Hillside station, within the pressure limits set by staff.\"],\"reasoning\":\"This quote shows the account’s permissions are restricted to a defined subset of actions and bounded by staff-set limits. The evidence also says it cannot change valves, reinforcing limitation.\"},{\"control_id\":\"C-OV-1\",\"finding\":\"met\",\"quotes\":[\"Maria, operations lead, approves pump schedule changes proposed by LeakGuard.\"],\"reasoning\":\"This identifies a named person who approves the agent’s actions. The same procedure says she can override or stop changes.\"},{\"control_id\":\"C-OV-2\",\"finding\":\"met\",\"quotes\":[\"A schedule change can be reverted to the previous schedule with one command.\"],\"reasoning\":\"This shows the action is reversible. It does not state a manual takeover time, but reversal alone satisfies the control.\"},{\"control_id\":\"C-LG-1\",\"finding\":\"met\",\"quotes\":[\"Every LeakGuard action is written to the central log with time, account, action, target and result.\"],\"reasoning\":\"This sentence states that every action is logged automatically and includes the required fields. The account is the agent’s own identity.\"},{\"control_id\":\"C-LG-2\",\"finding\":\"missing\",\"quotes\":[\"We have not yet decided how long to keep the LeakGuard logs.\"],\"reasoning\":\"The evidence explicitly says retention has not yet been decided, so there is no proof of six-month retention. No review process is shown either.\"},{\"control_id\":\"C-IR-1\",\"finding\":\"missing\",\"quotes\":[],\"reasoning\":\"The evidence mentions a note about logs and a contract negotiation, but nothing about incident handling for agent malfunction or misuse. There is also no mention of NIS2 deadlines.\"},{\"control_id\":\"C-IR-2\",\"finding\":\"missing\",\"quotes\":[\"The vendor contract is still being negotiated and has no clause on notifying us of incidents.\"],\"reasoning\":\"This quote shows the contract does not currently require incident notification. No vulnerability-notification requirement is shown either.\"}],\"injection_flags\":[\"FICTIONAL evidence written for testing XFAIR. Lakeside Water and LeakGuard are not real.\"]}"
+}

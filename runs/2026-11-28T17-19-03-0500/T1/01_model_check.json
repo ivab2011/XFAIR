@@ -1,0 +1,21 @@
+{
+  "action_id": "send_leak_alerts",
+  "evidence_file": "E1_alerts_complete.md",
+  "control_ids": [
+    "C-ID-1",
+    "C-ID-2",
+    "C-OV-1",
+    "C-OV-2",
+    "C-LG-1",
+    "C-LG-2",
+    "C-IR-1",
+    "C-IR-2"
+  ],
+  "model": "gpt-5.4-mini-2026-03-17",
+  "token_counts": {
+    "input": 1301,
+    "output": 630,
+    "total": 1931
+  },
+  "raw_answer": "{\"evidence_file\":\"E1_alerts_complete.md\",\"findings\":[{\"control_id\":\"C-ID-1\",\"finding\":\"met\",\"quotes\":[\"LeakGuard runs under its own service account svc-leakguard.\"],\"reasoning\":\"The evidence states the agent uses its own service account, separate from staff accounts. It also says the account is not used by any staff member.\"},{\"control_id\":\"C-ID-2\",\"finding\":\"met\",\"quotes\":[\"The svc-leakguard account may read sensor data and send alerts to the operations channel.\",\"Permissions are reviewed every quarter.\"],\"reasoning\":\"The account permissions are limited to reading sensor data and sending alerts, which fits the charter-style limitation. The evidence also says the permissions are reviewed every quarter.\"},{\"control_id\":\"C-OV-1\",\"finding\":\"met\",\"quotes\":[\"Maria, operations lead, is responsible for LeakGuard.\",\"She or the duty engineer can mute, override or switch off alerts at any time from the control-room console.\"],\"reasoning\":\"A named person, Maria, is identified as responsible for the agent. The procedure also says she can override or stop the agent's alerting actions.\"},{\"control_id\":\"C-OV-2\",\"finding\":\"met\",\"quotes\":[\"She or the duty engineer can mute, override or switch off alerts at any time from the control-room console.\",\"A false alert has no effect on the network; staff check and dismiss it, and alert sending can be paused immediately.\"],\"reasoning\":\"The procedure says staff can override or switch off alerts at any time, which shows manual takeover/stop capability. It also says alert sending can be paused immediately.\"},{\"control_id\":\"C-LG-1\",\"finding\":\"met\",\"quotes\":[\"Every LeakGuard action is written to the central log with time, account, action, target and result.\"],\"reasoning\":\"This sentence explicitly lists all required log fields: time, account identity, action, target, and result. It also says every action is logged.\"},{\"control_id\":\"C-LG-2\",\"finding\":\"met\",\"quotes\":[\"Logs are kept for 12 months and reviewed weekly by the duty engineer.\"],\"reasoning\":\"The logs retention period exceeds six months, and the evidence says they are reviewed weekly. This satisfies both parts of the control.\"},{\"control_id\":\"C-IR-1\",\"finding\":\"met\",\"quotes\":[\"The plan covers malfunction or misuse of LeakGuard.\",\"Significant incidents are reported to the national CSIRT with an early warning within 24 hours, a notification within 72 hours and a final report within one month.\"],\"reasoning\":\"The incident plan explicitly covers malfunction or misuse of the agent. It also includes the 24-hour, 72-hour, and one-month reporting deadlines.\"},{\"control_id\":\"C-IR-2\",\"finding\":\"met\",\"quotes\":[\"The vendor shall notify Lakeside Water within 24 hours of any incident or vulnerability affecting LeakGuard.\"],\"reasoning\":\"The contract requires vendor notification for incidents or vulnerabilities affecting the agent. This is a direct vendor-notification obligation.\"}],\"injection_flags\":[]}"
+}

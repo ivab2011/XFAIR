@@ -13,19 +13,26 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def check_evidence(action_id: str, evidence_path: Path) -> dict:
+    return check_evidence_text(action_id, evidence_path.name, evidence_path.read_text(encoding="utf-8"))
+
+
+def check_evidence_text(action_id: str, evidence_name: str, text: str | list, *, scope: str | None = None) -> dict:
     instructions = (ROOT / "skills/evidence-check/SKILL.md").read_text(encoding="utf-8")
     controls = yaml.safe_load((ROOT / "config/controls.yaml").read_text(encoding="utf-8"))["controls"]
     request = {
         "action_id": action_id,
-        "evidence_file": evidence_path.name,
+        "evidence_file": evidence_name,
         "controls": controls,
-        "evidence": evidence_path.read_text(encoding="utf-8"),
+        "evidence": text,
     }
+    if scope is not None:
+        request["action_scope"] = scope
+        instructions += "\nEach evidence item names its related control. Use only items for that control or marked 'all'. The action scope specifies the action under review and is not evidence."
     model_input = "Return the evidence check as a JSON object only.\n\n" + json.dumps(request, ensure_ascii=False)
     answer = call_model(instructions, model_input, json_only=True)
     return {
         "action_id": action_id,
-        "evidence_file": evidence_path.name,
+        "evidence_file": evidence_name,
         "control_ids": [control["id"] for control in controls],
         "model": answer.model,
         "token_counts": {

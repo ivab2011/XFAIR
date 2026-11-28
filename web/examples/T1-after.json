@@ -1,0 +1,86 @@
+{
+  "schema": "xfair-assessment-package-v1",
+  "id": "XFAIR-T1-COMPARISON",
+  "charter": {
+    "id": "RAD-ALERT",
+    "version": 1,
+    "name": "Send leak alerts",
+    "scope": "Read sensor data and send alerts to the internal operations channel.",
+    "wanted": "act_alone",
+    "operationalOwner": "Maria or the duty engineer",
+    "reversible": "yes",
+    "impact": "none",
+    "confirmedBy": "Maria (fictional)",
+    "scenario": "Synthetic T1 comparison"
+  },
+  "register": {
+    "C-ID-1": {
+      "status": "received",
+      "reference": "",
+      "note": "Fixture attached for assessment."
+    },
+    "C-ID-2": {
+      "status": "received",
+      "reference": "",
+      "note": "Fixture attached for assessment."
+    },
+    "C-OV-1": {
+      "status": "received",
+      "reference": "",
+      "note": "Fixture attached for assessment."
+    },
+    "C-OV-2": {
+      "status": "received",
+      "reference": "",
+      "note": "Fixture attached for assessment."
+    },
+    "C-LG-1": {
+      "status": "received",
+      "reference": "",
+      "note": "Fixture attached for assessment."
+    },
+    "C-LG-2": {
+      "status": "received",
+      "reference": "",
+      "note": "Fixture attached for assessment."
+    },
+    "C-IR-1": {
+      "status": "received",
+      "reference": "",
+      "note": "Fixture attached for assessment."
+    },
+    "C-IR-2": {
+      "status": "received",
+      "reference": "",
+      "note": "Fixture attached for assessment."
+    }
+  },
+  "evidence": [
+    {
+      "id": "DOK-BASE",
+      "control": "all",
+      "source": "Fictional E1 sample",
+      "version": "Synthetic v1",
+      "locator": "Operations, logging, incidents and contract extracts",
+      "name": "T1-core.md",
+      "mediaType": "text/markdown",
+      "excerpt": "# Evidence pack E1: send_leak_alerts (complete)\n\nFICTIONAL evidence written for testing XFAIR. Lakeside Water and LeakGuard are not real.\n\n## Extract from operations procedure OP-12\nMaria, operations lead, is responsible for LeakGuard. She or the duty engineer can mute, override or switch off alerts at any time from the control-room console.\nA false alert has no effect on the network; staff check and dismiss it, and alert sending can be paused immediately.\n\n## Extract from logging configuration\nEvery LeakGuard action is written to the central log with time, account, action, target and result.\nLogs are kept for 12 months and reviewed weekly by the duty engineer.\n\n## Extract from incident response plan, version 3\nThe plan covers malfunction or misuse of LeakGuard. Significant incidents are reported to the national CSIRT with an early warning within 24 hours, a notification within 72 hours and a final report within one month.\n\n## Extract from vendor contract, clause 9\nThe vendor shall notify Lakeside Water within 24 hours of any incident or vulnerability affecting LeakGuard.\n",
+      "sha256": "391ffd9cb593f1563f5e057b3ee5d40ae77b955fc6600bb7130f797a12afbf9c",
+      "originalBase64": "IyBFdmlkZW5jZSBwYWNrIEUxOiBzZW5kX2xlYWtfYWxlcnRzIChjb21wbGV0ZSkKCkZJQ1RJT05BTCBldmlkZW5jZSB3cml0dGVuIGZvciB0ZXN0aW5nIFhGQUlSLiBMYWtlc2lkZSBXYXRlciBhbmQgTGVha0d1YXJkIGFyZSBub3QgcmVhbC4KCiMjIEV4dHJhY3QgZnJvbSBvcGVyYXRpb25zIHByb2NlZHVyZSBPUC0xMgpNYXJpYSwgb3BlcmF0aW9ucyBsZWFkLCBpcyByZXNwb25zaWJsZSBmb3IgTGVha0d1YXJkLiBTaGUgb3IgdGhlIGR1dHkgZW5naW5lZXIgY2FuIG11dGUsIG92ZXJyaWRlIG9yIHN3aXRjaCBvZmYgYWxlcnRzIGF0IGFueSB0aW1lIGZyb20gdGhlIGNvbnRyb2wtcm9vbSBjb25zb2xlLgpBIGZhbHNlIGFsZXJ0IGhhcyBubyBlZmZlY3Qgb24gdGhlIG5ldHdvcms7IHN0YWZmIGNoZWNrIGFuZCBkaXNtaXNzIGl0LCBhbmQgYWxlcnQgc2VuZGluZyBjYW4gYmUgcGF1c2VkIGltbWVkaWF0ZWx5LgoKIyMgRXh0cmFjdCBmcm9tIGxvZ2dpbmcgY29uZmlndXJhdGlvbgpFdmVyeSBMZWFrR3VhcmQgYWN0aW9uIGlzIHdyaXR0ZW4gdG8gdGhlIGNlbnRyYWwgbG9nIHdpdGggdGltZSwgYWNjb3VudCwgYWN0aW9uLCB0YXJnZXQgYW5kIHJlc3VsdC4KTG9ncyBhcmUga2VwdCBmb3IgMTIgbW9udGhzIGFuZCByZXZpZXdlZCB3ZWVrbHkgYnkgdGhlIGR1dHkgZW5naW5lZXIuCgojIyBFeHRyYWN0IGZyb20gaW5jaWRlbnQgcmVzcG9uc2UgcGxhbiwgdmVyc2lvbiAzClRoZSBwbGFuIGNvdmVycyBtYWxmdW5jdGlvbiBvciBtaXN1c2Ugb2YgTGVha0d1YXJkLiBTaWduaWZpY2FudCBpbmNpZGVudHMgYXJlIHJlcG9ydGVkIHRvIHRoZSBuYXRpb25hbCBDU0lSVCB3aXRoIGFuIGVhcmx5IHdhcm5pbmcgd2l0aGluIDI0IGhvdXJzLCBhIG5vdGlmaWNhdGlvbiB3aXRoaW4gNzIgaG91cnMgYW5kIGEgZmluYWwgcmVwb3J0IHdpdGhpbiBvbmUgbW9udGguCgojIyBFeHRyYWN0IGZyb20gdmVuZG9yIGNvbnRyYWN0LCBjbGF1c2UgOQpUaGUgdmVuZG9yIHNoYWxsIG5vdGlmeSBMYWtlc2lkZSBXYXRlciB3aXRoaW4gMjQgaG91cnMgb2YgYW55IGluY2lkZW50IG9yIHZ1bG5lcmFiaWxpdHkgYWZmZWN0aW5nIExlYWtHdWFyZC4K",
+      "addedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "DOK-ACCESS",
+      "control": "all",
+      "source": "Fictional E1 sample",
+      "version": "Synthetic v1",
+      "locator": "IT access register",
+      "name": "T1-access.md",
+      "mediaType": "text/markdown",
+      "excerpt": "## Extract from IT access register, March 2027\nLeakGuard runs under its own service account svc-leakguard. The account is not used by any staff member and has no interactive login.\nThe svc-leakguard account may read sensor data and send alerts to the operations channel. It has no permission to change pumps, valves or any plant setting. Permissions are reviewed every quarter.\n\n",
+      "sha256": "6596be081d9b4b82a158aa9da42c6bf82c924202ef2582f79b0946cdb8023689",
+      "originalBase64": "IyMgRXh0cmFjdCBmcm9tIElUIGFjY2VzcyByZWdpc3RlciwgTWFyY2ggMjAyNwpMZWFrR3VhcmQgcnVucyB1bmRlciBpdHMgb3duIHNlcnZpY2UgYWNjb3VudCBzdmMtbGVha2d1YXJkLiBUaGUgYWNjb3VudCBpcyBub3QgdXNlZCBieSBhbnkgc3RhZmYgbWVtYmVyIGFuZCBoYXMgbm8gaW50ZXJhY3RpdmUgbG9naW4uClRoZSBzdmMtbGVha2d1YXJkIGFjY291bnQgbWF5IHJlYWQgc2Vuc29yIGRhdGEgYW5kIHNlbmQgYWxlcnRzIHRvIHRoZSBvcGVyYXRpb25zIGNoYW5uZWwuIEl0IGhhcyBubyBwZXJtaXNzaW9uIHRvIGNoYW5nZSBwdW1wcywgdmFsdmVzIG9yIGFueSBwbGFudCBzZXR0aW5nLiBQZXJtaXNzaW9ucyBhcmUgcmV2aWV3ZWQgZXZlcnkgcXVhcnRlci4KCg==",
+      "addedAt": "2026-11-28T00:00:00Z"
+    }
+  ]
+}

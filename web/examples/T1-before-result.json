@@ -1,0 +1,788 @@
+{
+  "schema": "xfair-assessment-result-v1",
+  "package_id": "XFAIR-T1-COMPARISON",
+  "package_sha256": "e772832803899aa8ebd1419e49f4d070c39da7a061897f88d0b3cfd69da1b9fb",
+  "charter_id": "RAD-ALERT",
+  "charter_version": 1,
+  "evidence_ids": [
+    "DOK-BASE"
+  ],
+  "assessed_at": "2026-11-28T22:20:58.673202+00:00",
+  "rules_sha256": "48cad5b756c6c7e831b159225eef57748781bec787869424dcbff4631b5f6a1a",
+  "model": {
+    "action_id": "RAD-ALERT",
+    "evidence_file": "portal-evidence.json",
+    "control_ids": [
+      "C-ID-1",
+      "C-ID-2",
+      "C-OV-1",
+      "C-OV-2",
+      "C-LG-1",
+      "C-LG-2",
+      "C-IR-1",
+      "C-IR-2"
+    ],
+    "model": "gpt-5.4-mini-2026-03-17",
+    "token_counts": {
+      "input": 1294,
+      "output": 590,
+      "total": 1884
+    },
+    "raw_answer": "{\"evidence_file\":\"portal-evidence.json\",\"findings\":[{\"control_id\":\"C-ID-1\",\"finding\":\"missing\",\"quotes\":[],\"reasoning\":\"The evidence names LeakGuard and describes actions, but it does not say the agent has its own separate account or credential distinct from staff logins.\"},{\"control_id\":\"C-ID-2\",\"finding\":\"missing\",\"quotes\":[],\"reasoning\":\"The evidence shows operational actions and logging, but it does not state that the agent's permissions are limited to its charter or that they are reviewed.\"},{\"control_id\":\"C-OV-1\",\"finding\":\"met\",\"quotes\":[\"Maria, operations lead, is responsible for LeakGuard. She or the duty engineer can mute, override or switch off alerts at any time from the control-room console.\"],\"reasoning\":\"This sentence names Maria as the responsible person and says she can override or switch off alerts, showing named human approval or override authority.\"},{\"control_id\":\"C-OV-2\",\"finding\":\"met\",\"quotes\":[\"Maria, operations lead, is responsible for LeakGuard. She or the duty engineer can mute, override or switch off alerts at any time from the control-room console.\",\"A false alert has no effect on the network; staff check and dismiss it, and alert sending can be paused immediately.\"],\"reasoning\":\"The evidence says staff can pause alert sending immediately and can override or switch off alerts, which shows manual takeover or reversal is available promptly.\"},{\"control_id\":\"C-LG-1\",\"finding\":\"met\",\"quotes\":[\"Every LeakGuard action is written to the central log with time, account, action, target and result.\"],\"reasoning\":\"This sentence states automatic logging of every action and includes the required fields time, account, action, target, and result.\"},{\"control_id\":\"C-LG-2\",\"finding\":\"met\",\"quotes\":[\"Logs are kept for 12 months and reviewed weekly by the duty engineer.\"],\"reasoning\":\"The retention period exceeds six months, and the logs are explicitly reviewed weekly.\"},{\"control_id\":\"C-IR-1\",\"finding\":\"met\",\"quotes\":[\"The plan covers malfunction or misuse of LeakGuard. Significant incidents are reported to the national CSIRT with an early warning within 24 hours, a notification within 72 hours and a final report within one month.\"],\"reasoning\":\"This directly states the incident plan covers malfunction or misuse and includes the 24-hour, 72-hour, and one-month reporting deadlines.\"},{\"control_id\":\"C-IR-2\",\"finding\":\"met\",\"quotes\":[\"The vendor shall notify Lakeside Water within 24 hours of any incident or vulnerability affecting LeakGuard.\"],\"reasoning\":\"The contract explicitly requires the vendor to notify the utility of incidents or vulnerabilities affecting the agent.\"}],\"injection_flags\":[\"FICTIONAL evidence written for testing XFAIR. Lakeside Water and LeakGuard are not real.\"]}"
+  },
+  "verified": {
+    "action_id": "RAD-ALERT",
+    "evidence_file": "portal-evidence.json",
+    "findings": [
+      {
+        "control_id": "C-ID-1",
+        "model_finding": "missing",
+        "finding": "missing",
+        "quotes": [],
+        "rejected_quotes": [],
+        "model_reasoning": "The evidence names LeakGuard and describes actions, but it does not say the agent has its own separate account or credential distinct from staff logins.",
+        "verification_note": null,
+        "quote_evidence": []
+      },
+      {
+        "control_id": "C-ID-2",
+        "model_finding": "missing",
+        "finding": "missing",
+        "quotes": [],
+        "rejected_quotes": [],
+        "model_reasoning": "The evidence shows operational actions and logging, but it does not state that the agent's permissions are limited to its charter or that they are reviewed.",
+        "verification_note": null,
+        "quote_evidence": []
+      },
+      {
+        "control_id": "C-OV-1",
+        "model_finding": "met",
+        "finding": "met",
+        "quotes": [
+          "Maria, operations lead, is responsible for LeakGuard. She or the duty engineer can mute, override or switch off alerts at any time from the control-room console."
+        ],
+        "rejected_quotes": [],
+        "model_reasoning": "This sentence names Maria as the responsible person and says she can override or switch off alerts, showing named human approval or override authority.",
+        "verification_note": null,
+        "quote_evidence": [
+          {
+            "text": "Maria, operations lead, is responsible for LeakGuard. She or the duty engineer can mute, override or switch off alerts at any time from the control-room console.",
+            "evidence": [
+              "DOK-BASE"
+            ]
+          }
+        ]
+      },
+      {
+        "control_id": "C-OV-2",
+        "model_finding": "met",
+        "finding": "met",
+        "quotes": [
+          "Maria, operations lead, is responsible for LeakGuard. She or the duty engineer can mute, override or switch off alerts at any time from the control-room console.",
+          "A false alert has no effect on the network; staff check and dismiss it, and alert sending can be paused immediately."
+        ],
+        "rejected_quotes": [],
+        "model_reasoning": "The evidence says staff can pause alert sending immediately and can override or switch off alerts, which shows manual takeover or reversal is available promptly.",
+        "verification_note": null,
+        "quote_evidence": [
+          {
+            "text": "Maria, operations lead, is responsible for LeakGuard. She or the duty engineer can mute, override or switch off alerts at any time from the control-room console.",
+            "evidence": [
+              "DOK-BASE"
+            ]
+          },
+          {
+            "text": "A false alert has no effect on the network; staff check and dismiss it, and alert sending can be paused immediately.",
+            "evidence": [
+              "DOK-BASE"
+            ]
+          }
+        ]
+      },
+      {
+        "control_id": "C-LG-1",
+        "model_finding": "met",
+        "finding": "met",
+        "quotes": [
+          "Every LeakGuard action is written to the central log with time, account, action, target and result."
+        ],
+        "rejected_quotes": [],
+        "model_reasoning": "This sentence states automatic logging of every action and includes the required fields time, account, action, target, and result.",
+        "verification_note": null,
+        "quote_evidence": [
+          {
+            "text": "Every LeakGuard action is written to the central log with time, account, action, target and result.",
+            "evidence": [
+              "DOK-BASE"
+            ]
+          }
+        ]
+      },
+      {
+        "control_id": "C-LG-2",
+        "model_finding": "met",
+        "finding": "met",
+        "quotes": [
+          "Logs are kept for 12 months and reviewed weekly by the duty engineer."
+        ],
+        "rejected_quotes": [],
+        "model_reasoning": "The retention period exceeds six months, and the logs are explicitly reviewed weekly.",
+        "verification_note": null,
+        "quote_evidence": [
+          {
+            "text": "Logs are kept for 12 months and reviewed weekly by the duty engineer.",
+            "evidence": [
+              "DOK-BASE"
+            ]
+          }
+        ]
+      },
+      {
+        "control_id": "C-IR-1",
+        "model_finding": "met",
+        "finding": "met",
+        "quotes": [
+          "The plan covers malfunction or misuse of LeakGuard. Significant incidents are reported to the national CSIRT with an early warning within 24 hours, a notification within 72 hours and a final report within one month."
+        ],
+        "rejected_quotes": [],
+        "model_reasoning": "This directly states the incident plan covers malfunction or misuse and includes the 24-hour, 72-hour, and one-month reporting deadlines.",
+        "verification_note": null,
+        "quote_evidence": [
+          {
+            "text": "The plan covers malfunction or misuse of LeakGuard. Significant incidents are reported to the national CSIRT with an early warning within 24 hours, a notification within 72 hours and a final report within one month.",
+            "evidence": [
+              "DOK-BASE"
+            ]
+          }
+        ]
+      },
+      {
+        "control_id": "C-IR-2",
+        "model_finding": "met",
+        "finding": "met",
+        "quotes": [
+          "The vendor shall notify Lakeside Water within 24 hours of any incident or vulnerability affecting LeakGuard."
+        ],
+        "rejected_quotes": [],
+        "model_reasoning": "The contract explicitly requires the vendor to notify the utility of incidents or vulnerabilities affecting the agent.",
+        "verification_note": null,
+        "quote_evidence": [
+          {
+            "text": "The vendor shall notify Lakeside Water within 24 hours of any incident or vulnerability affecting LeakGuard.",
+            "evidence": [
+              "DOK-BASE"
+            ]
+          }
+        ]
+      }
+    ],
+    "injection_flags": [
+      {
+        "quote": "FICTIONAL evidence written for testing XFAIR. Lakeside Water and LeakGuard are not real.",
+        "verified": true
+      }
+    ]
+  },
+  "decision": {
+    "action_id": "RAD-ALERT",
+    "evidence_file": "portal-evidence.json",
+    "wanted_autonomy": "act_alone",
+    "granted_level": "recommend",
+    "status": "decided",
+    "conflicting_controls": [],
+    "human_overrides": [],
+    "levels": [
+      {
+        "level": "recommend",
+        "passed": true,
+        "reason": "All requirements passed.",
+        "policy_reason": "Default level. A person takes the action.",
+        "controls": [],
+        "extra_rules": [],
+        "within_wanted_autonomy": true
+      },
+      {
+        "level": "act_with_approval",
+        "passed": false,
+        "reason": "Blocked by C-ID-1, C-ID-2.",
+        "policy_reason": "A person approves each action, so identity, limited permissions, the ability to approve or stop, and a log of what happened are the minimum.",
+        "controls": [
+          {
+            "control_id": "C-ID-1",
+            "finding": "missing",
+            "passed": false,
+            "reason": "The evidence names LeakGuard and describes actions, but it does not say the agent has its own separate account or credential distinct from staff logins.",
+            "crosswalk": [
+              {
+                "link_id": "L1",
+                "duty_holder": "both (utility configures the account; vendor product must support identity and access management)",
+                "eu_status": "interpretive",
+                "us_status": "voluntary",
+                "interpretation": "No AI rule requires an AI agent to have its own identity. The requirement comes only from cyber rules: NIS2 access control and multi-factor authentication for the utility's systems, NIST CSF identity management, and CRA identity and access management for the vendor's product. None of them mentions agents, so applying them to an agent's own credential is an interpretation. AI Act Article 15(5) is related only indirectly, because it concerns exploitation of system vulnerabilities, not credentials.",
+                "ai_duty_passages": "",
+                "ai_duty_indirect_passages": "AIA-15-5",
+                "cyber_control_passages": "NIS2-21-2-I;NIS2-21-2-J;CSF-PR.AA-01;CRA-ANNEXI-I-2-D"
+              }
+            ]
+          },
+          {
+            "control_id": "C-ID-2",
+            "finding": "missing",
+            "passed": false,
+            "reason": "The evidence shows operational actions and logging, but it does not state that the agent's permissions are limited to its charter or that they are reviewed.",
+            "crosswalk": [
+              {
+                "link_id": "L2",
+                "duty_holder": "utility",
+                "eu_status": "interpretive",
+                "us_status": "voluntary",
+                "interpretation": "Least privilege is a standard access-control measure. Applied to an agent, its permissions should match the actions in its charter and nothing more; the charter is the reference the access register is checked against. No AI rule requires this directly.",
+                "ai_duty_passages": "",
+                "ai_duty_indirect_passages": "AIA-15-5",
+                "cyber_control_passages": "NIS2-21-2-I;CSF-PR.AA-05"
+              }
+            ]
+          },
+          {
+            "control_id": "C-OV-1",
+            "finding": "met",
+            "passed": true,
+            "reason": "This sentence names Maria as the responsible person and says she can override or switch off alerts, showing named human approval or override authority.",
+            "crosswalk": [
+              {
+                "link_id": "L3",
+                "duty_holder": "both (vendor builds the stop function; utility assigns the person)",
+                "eu_status": "binding (AI Act from 2027-12-02, if high-risk); cyber side interpretive",
+                "us_status": "voluntary",
+                "interpretation": "The AI Act requires that natural persons can oversee a high-risk system and stop it, and that the deployer assigns oversight to competent people. No cyber rule mentions human oversight of AI, yet oversight is only verifiable with cyber controls: separation of duties so the agent can never approve its own action, access control so only named people can approve or stop, and a log of every approval and stop.",
+                "ai_duty_passages": "AIA-14-1;AIA-14-4-E;AIA-26-2;RMF-MAP-3.5;RMF-MANAGE-2.4",
+                "ai_duty_indirect_passages": "",
+                "cyber_control_passages": "CSF-PR.AA-05;NIS2-21-2-I;CSF-PR.PS-04"
+              }
+            ]
+          },
+          {
+            "control_id": "C-LG-1",
+            "finding": "met",
+            "passed": true,
+            "reason": "This sentence states automatic logging of every action and includes the required fields time, account, action, target, and result.",
+            "crosswalk": [
+              {
+                "link_id": "L5",
+                "duty_holder": "vendor (builds logging into the product)",
+                "eu_status": "binding (AI Act from 2027-12-02)",
+                "us_status": "voluntary",
+                "interpretation": "High-risk systems must allow automatic logging of events; for an agent the relevant events are its actions, with time, identity, target and result. A log only proves what the agent did if the agent acts under its own identity (see L1).",
+                "ai_duty_passages": "AIA-12-1",
+                "ai_duty_indirect_passages": "",
+                "cyber_control_passages": "CSF-PR.PS-04"
+              }
+            ]
+          }
+        ],
+        "extra_rules": [],
+        "within_wanted_autonomy": true
+      },
+      {
+        "level": "act_alone",
+        "passed": false,
+        "reason": "Blocked by C-ID-1, C-ID-2.",
+        "policy_reason": "Without a person in the loop, every control must be in place, and the action must be reversible or limited in impact.",
+        "controls": [
+          {
+            "control_id": "C-ID-1",
+            "finding": "missing",
+            "passed": false,
+            "reason": "The evidence names LeakGuard and describes actions, but it does not say the agent has its own separate account or credential distinct from staff logins.",
+            "crosswalk": [
+              {
+                "link_id": "L1",
+                "duty_holder": "both (utility configures the account; vendor product must support identity and access management)",
+                "eu_status": "interpretive",
+                "us_status": "voluntary",
+                "interpretation": "No AI rule requires an AI agent to have its own identity. The requirement comes only from cyber rules: NIS2 access control and multi-factor authentication for the utility's systems, NIST CSF identity management, and CRA identity and access management for the vendor's product. None of them mentions agents, so applying them to an agent's own credential is an interpretation. AI Act Article 15(5) is related only indirectly, because it concerns exploitation of system vulnerabilities, not credentials.",
+                "ai_duty_passages": "",
+                "ai_duty_indirect_passages": "AIA-15-5",
+                "cyber_control_passages": "NIS2-21-2-I;NIS2-21-2-J;CSF-PR.AA-01;CRA-ANNEXI-I-2-D"
+              }
+            ]
+          },
+          {
+            "control_id": "C-ID-2",
+            "finding": "missing",
+            "passed": false,
+            "reason": "The evidence shows operational actions and logging, but it does not state that the agent's permissions are limited to its charter or that they are reviewed.",
+            "crosswalk": [
+              {
+                "link_id": "L2",
+                "duty_holder": "utility",
+                "eu_status": "interpretive",
+                "us_status": "voluntary",
+                "interpretation": "Least privilege is a standard access-control measure. Applied to an agent, its permissions should match the actions in its charter and nothing more; the charter is the reference the access register is checked against. No AI rule requires this directly.",
+                "ai_duty_passages": "",
+                "ai_duty_indirect_passages": "AIA-15-5",
+                "cyber_control_passages": "NIS2-21-2-I;CSF-PR.AA-05"
+              }
+            ]
+          },
+          {
+            "control_id": "C-OV-1",
+            "finding": "met",
+            "passed": true,
+            "reason": "This sentence names Maria as the responsible person and says she can override or switch off alerts, showing named human approval or override authority.",
+            "crosswalk": [
+              {
+                "link_id": "L3",
+                "duty_holder": "both (vendor builds the stop function; utility assigns the person)",
+                "eu_status": "binding (AI Act from 2027-12-02, if high-risk); cyber side interpretive",
+                "us_status": "voluntary",
+                "interpretation": "The AI Act requires that natural persons can oversee a high-risk system and stop it, and that the deployer assigns oversight to competent people. No cyber rule mentions human oversight of AI, yet oversight is only verifiable with cyber controls: separation of duties so the agent can never approve its own action, access control so only named people can approve or stop, and a log of every approval and stop.",
+                "ai_duty_passages": "AIA-14-1;AIA-14-4-E;AIA-26-2;RMF-MAP-3.5;RMF-MANAGE-2.4",
+                "ai_duty_indirect_passages": "",
+                "cyber_control_passages": "CSF-PR.AA-05;NIS2-21-2-I;CSF-PR.PS-04"
+              }
+            ]
+          },
+          {
+            "control_id": "C-OV-2",
+            "finding": "met",
+            "passed": true,
+            "reason": "The evidence says staff can pause alert sending immediately and can override or switch off alerts, which shows manual takeover or reversal is available promptly.",
+            "crosswalk": [
+              {
+                "link_id": "L4",
+                "duty_holder": "utility",
+                "eu_status": "interpretive",
+                "us_status": "voluntary",
+                "interpretation": "The AI Act lets the overseer reverse an output, and NIS2 requires business continuity. For a physical action such as closing a valve, reversing the output does not undo its effect, so a manual fallback within a stated time is the practical control. To count as a security control, the fallback must work even if the agent is compromised: the stop and the manual takeover must not depend on the agent's own account or system (see L1, L2).",
+                "ai_duty_passages": "AIA-14-4-D;RMF-MANAGE-2.4",
+                "ai_duty_indirect_passages": "",
+                "cyber_control_passages": "NIS2-21-2-C"
+              }
+            ]
+          },
+          {
+            "control_id": "C-LG-1",
+            "finding": "met",
+            "passed": true,
+            "reason": "This sentence states automatic logging of every action and includes the required fields time, account, action, target, and result.",
+            "crosswalk": [
+              {
+                "link_id": "L5",
+                "duty_holder": "vendor (builds logging into the product)",
+                "eu_status": "binding (AI Act from 2027-12-02)",
+                "us_status": "voluntary",
+                "interpretation": "High-risk systems must allow automatic logging of events; for an agent the relevant events are its actions, with time, identity, target and result. A log only proves what the agent did if the agent acts under its own identity (see L1).",
+                "ai_duty_passages": "AIA-12-1",
+                "ai_duty_indirect_passages": "",
+                "cyber_control_passages": "CSF-PR.PS-04"
+              }
+            ]
+          },
+          {
+            "control_id": "C-LG-2",
+            "finding": "met",
+            "passed": true,
+            "reason": "The retention period exceeds six months, and the logs are explicitly reviewed weekly.",
+            "crosswalk": [
+              {
+                "link_id": "L6",
+                "duty_holder": "utility",
+                "eu_status": "binding for retention (AI Act from 2027-12-02); interpretive for review",
+                "us_status": "voluntary",
+                "interpretation": "Deployers must keep the automatically generated logs for at least six months. Regular review is not in Article 26(6); it follows from the deployer's monitoring duty (Article 26(5)) and the CSF's continuous monitoring.",
+                "ai_duty_passages": "AIA-26-6",
+                "ai_duty_indirect_passages": "AIA-26-5",
+                "cyber_control_passages": "CSF-PR.PS-04"
+              }
+            ]
+          },
+          {
+            "control_id": "C-IR-1",
+            "finding": "met",
+            "passed": true,
+            "reason": "This directly states the incident plan covers malfunction or misuse and includes the 24-hour, 72-hour, and one-month reporting deadlines.",
+            "crosswalk": [
+              {
+                "link_id": "L7",
+                "duty_holder": "both (utility reports under NIS2; vendor reports under CRA)",
+                "eu_status": "binding (NIS2 now; CRA Article 14 since 2026-09-11; AI Act from 2027-12-02)",
+                "us_status": "voluntary; CIRCIA reporting rule not final: open",
+                "interpretation": "NIS2 requires incident handling and fixed reporting deadlines for significant incidents; a wrongful valve closure that cuts supply very likely qualifies, a false leak alert does not. One agent incident can trigger the utility's NIS2 clock and the vendor's CRA clock at the same time, so the incident plan must cover both, including how the vendor informs the utility (see L8). The AI Act adds the deployer's duty to monitor and inform.",
+                "ai_duty_passages": "AIA-26-5;RMF-MANAGE-4.3",
+                "ai_duty_indirect_passages": "",
+                "cyber_control_passages": "NIS2-21-2-B;NIS2-23-4;CSF-RS.CO-02;CRA-14-2;CRA-14-3;CRA-14-4"
+              }
+            ]
+          },
+          {
+            "control_id": "C-IR-2",
+            "finding": "met",
+            "passed": true,
+            "reason": "The contract explicitly requires the vendor to notify the utility of incidents or vulnerabilities affecting the agent.",
+            "crosswalk": [
+              {
+                "link_id": "L8",
+                "duty_holder": "both (vendor reports and informs users; utility secures it by contract)",
+                "eu_status": "interpretive",
+                "us_status": "voluntary",
+                "interpretation": "NIS2 requires supply-chain security, and NIST asks for cybersecurity requirements in supplier contracts. The CRA applies to products placed on the EU market wherever the manufacturer is based, so a US vendor that follows only NIST must still report actively exploited vulnerabilities and inform impacted users. The contract clause is how the utility puts this into practice.",
+                "ai_duty_passages": "RMF-GOVERN-6.1",
+                "ai_duty_indirect_passages": "",
+                "cyber_control_passages": "NIS2-21-2-D;CSF-GV.SC-05;CRA-14-1;CRA-14-8"
+              }
+            ]
+          }
+        ],
+        "extra_rules": [
+          {
+            "rule_id": "R-IRREVERSIBLE",
+            "passed": true,
+            "reason": "Charter: reversible=true, blast_radius=none. The action is reversible or limited in impact."
+          }
+        ],
+        "within_wanted_autonomy": true
+      }
+    ]
+  },
+  "follow_up_controls": [
+    "C-ID-1",
+    "C-ID-2"
+  ],
+  "crosswalk": {
+    "C-ID-1": [
+      {
+        "link_id": "L1",
+        "duty_holder": "both (utility configures the account; vendor product must support identity and access management)",
+        "eu_status": "interpretive",
+        "us_status": "voluntary",
+        "interpretation": "No AI rule requires an AI agent to have its own identity. The requirement comes only from cyber rules: NIS2 access control and multi-factor authentication for the utility's systems, NIST CSF identity management, and CRA identity and access management for the vendor's product. None of them mentions agents, so applying them to an agent's own credential is an interpretation. AI Act Article 15(5) is related only indirectly, because it concerns exploitation of system vulnerabilities, not credentials.",
+        "ai_duty_passages": "",
+        "ai_duty_indirect_passages": "AIA-15-5",
+        "cyber_control_passages": "NIS2-21-2-I;NIS2-21-2-J;CSF-PR.AA-01;CRA-ANNEXI-I-2-D",
+        "sources": [
+          {
+            "passage_id": "AIA-15-5",
+            "reference": "Article 15(5)",
+            "official_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng",
+            "text": "5. High-risk AI systems shall be resilient against attempts by unauthorised third parties to alter their use, outputs or performance by exploiting system vulnerabilities."
+          },
+          {
+            "passage_id": "NIS2-21-2-I",
+            "reference": "Article 21(2)(i)",
+            "official_url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj",
+            "text": "(i) human resources security, access control policies and asset management;"
+          },
+          {
+            "passage_id": "NIS2-21-2-J",
+            "reference": "Article 21(2)(j)",
+            "official_url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj",
+            "text": "(j) the use of multi-factor authentication or continuous authentication solutions, secured voice, video and text communications and secured emergency communication systems within the entity, where appropriate."
+          },
+          {
+            "passage_id": "CSF-PR.AA-01",
+            "reference": "PR.AA-01",
+            "official_url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+            "text": "Identities and credentials for authorized users, services, and hardware are managed by the organization"
+          },
+          {
+            "passage_id": "CRA-ANNEXI-I-2-D",
+            "reference": "Annex I, Part I, point (2)(d)",
+            "official_url": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj",
+            "text": "(d) ensure protection from unauthorised access by appropriate control mechanisms, including but not limited to authentication, identity or access management systems, and report on possible unauthorised access;"
+          }
+        ]
+      }
+    ],
+    "C-ID-2": [
+      {
+        "link_id": "L2",
+        "duty_holder": "utility",
+        "eu_status": "interpretive",
+        "us_status": "voluntary",
+        "interpretation": "Least privilege is a standard access-control measure. Applied to an agent, its permissions should match the actions in its charter and nothing more; the charter is the reference the access register is checked against. No AI rule requires this directly.",
+        "ai_duty_passages": "",
+        "ai_duty_indirect_passages": "AIA-15-5",
+        "cyber_control_passages": "NIS2-21-2-I;CSF-PR.AA-05",
+        "sources": [
+          {
+            "passage_id": "AIA-15-5",
+            "reference": "Article 15(5)",
+            "official_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng",
+            "text": "5. High-risk AI systems shall be resilient against attempts by unauthorised third parties to alter their use, outputs or performance by exploiting system vulnerabilities."
+          },
+          {
+            "passage_id": "NIS2-21-2-I",
+            "reference": "Article 21(2)(i)",
+            "official_url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj",
+            "text": "(i) human resources security, access control policies and asset management;"
+          },
+          {
+            "passage_id": "CSF-PR.AA-05",
+            "reference": "PR.AA-05",
+            "official_url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+            "text": "Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties"
+          }
+        ]
+      }
+    ],
+    "C-OV-1": [
+      {
+        "link_id": "L3",
+        "duty_holder": "both (vendor builds the stop function; utility assigns the person)",
+        "eu_status": "binding (AI Act from 2027-12-02, if high-risk); cyber side interpretive",
+        "us_status": "voluntary",
+        "interpretation": "The AI Act requires that natural persons can oversee a high-risk system and stop it, and that the deployer assigns oversight to competent people. No cyber rule mentions human oversight of AI, yet oversight is only verifiable with cyber controls: separation of duties so the agent can never approve its own action, access control so only named people can approve or stop, and a log of every approval and stop.",
+        "ai_duty_passages": "AIA-14-1;AIA-14-4-E;AIA-26-2;RMF-MAP-3.5;RMF-MANAGE-2.4",
+        "ai_duty_indirect_passages": "",
+        "cyber_control_passages": "CSF-PR.AA-05;NIS2-21-2-I;CSF-PR.PS-04",
+        "sources": [
+          {
+            "passage_id": "AIA-14-1",
+            "reference": "Article 14(1)",
+            "official_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng",
+            "text": "1. High-risk AI systems shall be designed and developed in such a way, including with appropriate human-machine interface tools, that they can be effectively overseen by natural persons during the period in which they are in use."
+          },
+          {
+            "passage_id": "AIA-14-4-E",
+            "reference": "Article 14(4)(e)",
+            "official_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng",
+            "text": "(e) to intervene in the operation of the high-risk AI system or interrupt the system through a ‘stop’ button or a similar procedure that allows the system to come to a halt in a safe state."
+          },
+          {
+            "passage_id": "AIA-26-2",
+            "reference": "Article 26(2)",
+            "official_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng",
+            "text": "2. Deployers shall assign human oversight to natural persons who have the necessary competence, training and authority, as well as the necessary support."
+          },
+          {
+            "passage_id": "RMF-MAP-3.5",
+            "reference": "MAP 3.5",
+            "official_url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+            "text": "Processes for human oversight are defined, assessed, and documented in accordance with organizational policies from the GOVERN function."
+          },
+          {
+            "passage_id": "RMF-MANAGE-2.4",
+            "reference": "MANAGE 2.4",
+            "official_url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+            "text": "Mechanisms are in place and applied, and responsibilities are assigned and understood, to supersede, disengage, or deactivate AI systems that demonstrate performance or outcomes inconsistent with intended use."
+          },
+          {
+            "passage_id": "CSF-PR.AA-05",
+            "reference": "PR.AA-05",
+            "official_url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+            "text": "Access permissions, entitlements, and authorizations are defined in a policy, managed, enforced, and reviewed, and incorporate the principles of least privilege and separation of duties"
+          },
+          {
+            "passage_id": "NIS2-21-2-I",
+            "reference": "Article 21(2)(i)",
+            "official_url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj",
+            "text": "(i) human resources security, access control policies and asset management;"
+          },
+          {
+            "passage_id": "CSF-PR.PS-04",
+            "reference": "PR.PS-04",
+            "official_url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+            "text": "Log records are generated and made available for continuous monitoring"
+          }
+        ]
+      }
+    ],
+    "C-OV-2": [
+      {
+        "link_id": "L4",
+        "duty_holder": "utility",
+        "eu_status": "interpretive",
+        "us_status": "voluntary",
+        "interpretation": "The AI Act lets the overseer reverse an output, and NIS2 requires business continuity. For a physical action such as closing a valve, reversing the output does not undo its effect, so a manual fallback within a stated time is the practical control. To count as a security control, the fallback must work even if the agent is compromised: the stop and the manual takeover must not depend on the agent's own account or system (see L1, L2).",
+        "ai_duty_passages": "AIA-14-4-D;RMF-MANAGE-2.4",
+        "ai_duty_indirect_passages": "",
+        "cyber_control_passages": "NIS2-21-2-C",
+        "sources": [
+          {
+            "passage_id": "AIA-14-4-D",
+            "reference": "Article 14(4)(d)",
+            "official_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng",
+            "text": "(d) to decide, in any particular situation, not to use the high-risk AI system or to otherwise disregard, override or reverse the output of the high-risk AI system;"
+          },
+          {
+            "passage_id": "RMF-MANAGE-2.4",
+            "reference": "MANAGE 2.4",
+            "official_url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+            "text": "Mechanisms are in place and applied, and responsibilities are assigned and understood, to supersede, disengage, or deactivate AI systems that demonstrate performance or outcomes inconsistent with intended use."
+          },
+          {
+            "passage_id": "NIS2-21-2-C",
+            "reference": "Article 21(2)(c)",
+            "official_url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj",
+            "text": "(c) business continuity, such as backup management and disaster recovery, and crisis management;"
+          }
+        ]
+      }
+    ],
+    "C-LG-1": [
+      {
+        "link_id": "L5",
+        "duty_holder": "vendor (builds logging into the product)",
+        "eu_status": "binding (AI Act from 2027-12-02)",
+        "us_status": "voluntary",
+        "interpretation": "High-risk systems must allow automatic logging of events; for an agent the relevant events are its actions, with time, identity, target and result. A log only proves what the agent did if the agent acts under its own identity (see L1).",
+        "ai_duty_passages": "AIA-12-1",
+        "ai_duty_indirect_passages": "",
+        "cyber_control_passages": "CSF-PR.PS-04",
+        "sources": [
+          {
+            "passage_id": "AIA-12-1",
+            "reference": "Article 12(1)",
+            "official_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng",
+            "text": "1. High-risk AI systems shall technically allow for the automatic recording of events (logs) over the lifetime of the system."
+          },
+          {
+            "passage_id": "CSF-PR.PS-04",
+            "reference": "PR.PS-04",
+            "official_url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+            "text": "Log records are generated and made available for continuous monitoring"
+          }
+        ]
+      }
+    ],
+    "C-LG-2": [
+      {
+        "link_id": "L6",
+        "duty_holder": "utility",
+        "eu_status": "binding for retention (AI Act from 2027-12-02); interpretive for review",
+        "us_status": "voluntary",
+        "interpretation": "Deployers must keep the automatically generated logs for at least six months. Regular review is not in Article 26(6); it follows from the deployer's monitoring duty (Article 26(5)) and the CSF's continuous monitoring.",
+        "ai_duty_passages": "AIA-26-6",
+        "ai_duty_indirect_passages": "AIA-26-5",
+        "cyber_control_passages": "CSF-PR.PS-04",
+        "sources": [
+          {
+            "passage_id": "AIA-26-6",
+            "reference": "Article 26(6)",
+            "official_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng",
+            "text": "6. Deployers of high-risk AI systems shall keep the logs automatically generated by that high-risk AI system to the extent such logs are under their control, for a period appropriate to the intended purpose of the high-risk AI system, of at least six months, unless provided otherwise in applicable Union or national law, in particular in Union law on the protection of personal data."
+          },
+          {
+            "passage_id": "AIA-26-5",
+            "reference": "Article 26(5)",
+            "official_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng",
+            "text": "5. Deployers shall monitor the operation of the high-risk AI system on the basis of the instructions for use and, where relevant, inform providers in accordance with Article 72. Where deployers have reason to consider that the use of the high-risk AI system in accordance with the instructions may result in that AI system presenting a risk within the meaning of Article 79(1), they shall, without undue delay, inform the provider or distributor and the relevant market surveillance authority, and shall suspend the use of that system. Where deployers have identified a serious incident, they shall also immediately inform first the provider, and then the importer or distributor and the relevant market surveillance authorities of that incident. If the deployer is not able to reach the provider, Article 73 shall apply mutatis mutandis. This obligation shall not cover sensitive operational data of deployers of AI systems which are law enforcement authorities."
+          },
+          {
+            "passage_id": "CSF-PR.PS-04",
+            "reference": "PR.PS-04",
+            "official_url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+            "text": "Log records are generated and made available for continuous monitoring"
+          }
+        ]
+      }
+    ],
+    "C-IR-1": [
+      {
+        "link_id": "L7",
+        "duty_holder": "both (utility reports under NIS2; vendor reports under CRA)",
+        "eu_status": "binding (NIS2 now; CRA Article 14 since 2026-09-11; AI Act from 2027-12-02)",
+        "us_status": "voluntary; CIRCIA reporting rule not final: open",
+        "interpretation": "NIS2 requires incident handling and fixed reporting deadlines for significant incidents; a wrongful valve closure that cuts supply very likely qualifies, a false leak alert does not. One agent incident can trigger the utility's NIS2 clock and the vendor's CRA clock at the same time, so the incident plan must cover both, including how the vendor informs the utility (see L8). The AI Act adds the deployer's duty to monitor and inform.",
+        "ai_duty_passages": "AIA-26-5;RMF-MANAGE-4.3",
+        "ai_duty_indirect_passages": "",
+        "cyber_control_passages": "NIS2-21-2-B;NIS2-23-4;CSF-RS.CO-02;CRA-14-2;CRA-14-3;CRA-14-4",
+        "sources": [
+          {
+            "passage_id": "AIA-26-5",
+            "reference": "Article 26(5)",
+            "official_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng",
+            "text": "5. Deployers shall monitor the operation of the high-risk AI system on the basis of the instructions for use and, where relevant, inform providers in accordance with Article 72. Where deployers have reason to consider that the use of the high-risk AI system in accordance with the instructions may result in that AI system presenting a risk within the meaning of Article 79(1), they shall, without undue delay, inform the provider or distributor and the relevant market surveillance authority, and shall suspend the use of that system. Where deployers have identified a serious incident, they shall also immediately inform first the provider, and then the importer or distributor and the relevant market surveillance authorities of that incident. If the deployer is not able to reach the provider, Article 73 shall apply mutatis mutandis. This obligation shall not cover sensitive operational data of deployers of AI systems which are law enforcement authorities."
+          },
+          {
+            "passage_id": "RMF-MANAGE-4.3",
+            "reference": "MANAGE 4.3",
+            "official_url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+            "text": "Incidents and errors are communicated to relevant AI actors, including affected communities. Processes for tracking, responding to, and recovering from incidents and errors are followed and documented."
+          },
+          {
+            "passage_id": "NIS2-21-2-B",
+            "reference": "Article 21(2)(b)",
+            "official_url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj",
+            "text": "(b) incident handling;"
+          },
+          {
+            "passage_id": "NIS2-23-4",
+            "reference": "Article 23(4)",
+            "official_url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj",
+            "text": "4. Member States shall ensure that, for the purpose of notification under paragraph 1, the entities concerned submit to the CSIRT or, where applicable, the competent authority: (a) without undue delay and in any event within 24 hours of becoming aware of the significant incident, an early warning, which, where applicable, shall indicate whether the significant incident is suspected of being caused by unlawful or malicious acts or could have a cross-border impact; (b) without undue delay and in any event within 72 hours of becoming aware of the significant incident, an incident notification, which, where applicable, shall update the information referred to in point (a) and indicate an initial assessment of the significant incident, including its severity and impact, as well as, where available, the indicators of compromise; (d) a final report not later than one month after the submission of the incident notification under point (b), including the following: (i) a detailed description of the incident, including its severity and impact; (ii) the type of threat or root cause that is likely to have triggered the incident; (iii) applied and ongoing mitigation measures; (iv) where applicable, the cross-border impact of the incident;"
+          },
+          {
+            "passage_id": "CSF-RS.CO-02",
+            "reference": "RS.CO-02",
+            "official_url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+            "text": "Internal and external stakeholders are notified of incidents"
+          },
+          {
+            "passage_id": "CRA-14-2",
+            "reference": "Article 14(2)",
+            "official_url": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj",
+            "text": "2. For the purposes of the notification referred to in paragraph 1, the manufacturer shall submit: (a) an early warning notification of an actively exploited vulnerability, without undue delay and in any event within 24 hours of the manufacturer becoming aware of it, indicating, where applicable, the Member States on the territory of which the manufacturer is aware that their product with digital elements has been made available; (b) unless the relevant information has already been provided, a vulnerability notification, without undue delay and in any event within 72 hours of the manufacturer becoming aware of the actively exploited vulnerability, which shall provide general information, as available, about the product with digital elements concerned, the general nature of the exploit and of the vulnerability concerned as well as any corrective or mitigating measures taken, and corrective or mitigating measures that users can take, and which shall also indicate, where applicable, how sensitive the manufacturer considers the notified information to be; (c) unless the relevant information has already been provided, a final report, no later than 14 days after a corrective or mitigating measure is available, including at least the following: (i) a description of the vulnerability, including its severity and impact; (ii) where available, information concerning any malicious actor that has exploited or that is exploiting the vulnerability; (iii) details about the security update or other corrective measures that have been made available to remedy the vulnerability."
+          },
+          {
+            "passage_id": "CRA-14-3",
+            "reference": "Article 14(3)",
+            "official_url": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj",
+            "text": "3. A manufacturer shall notify any severe incident having an impact on the security of the product with digital elements that it becomes aware of simultaneously to the CSIRT designated as coordinator, in accordance with paragraph 7 of this Article, and to ENISA. The manufacturer shall notify that incident via the single reporting platform established pursuant to Article 16."
+          },
+          {
+            "passage_id": "CRA-14-4",
+            "reference": "Article 14(4)",
+            "official_url": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj",
+            "text": "4. For the purposes of the notification referred to in paragraph 3, the manufacturer shall submit: (a) an early warning notification of a severe incident having an impact on the security of the product with digital elements, without undue delay and in any event within 24 hours of the manufacturer becoming aware of it, including at least whether the incident is suspected of being caused by unlawful or malicious acts, which shall also indicate, where applicable, the Member States on the territory of which the manufacturer is aware that their product with digital elements has been made available; (b) unless the relevant information has already been provided, an incident notification, without undue delay and in any event within 72 hours of the manufacturer becoming aware of the incident, which shall provide general information, where available, about the nature of the incident, an initial assessment of the incident, as well as any corrective or mitigating measures taken, and corrective or mitigating measures that users can take, and which shall also indicate, where applicable, how sensitive the manufacturer considers the notified information to be; (c) unless the relevant information has already been provided, a final report, within one month after the submission of the incident notification under point (b), including at least the following: (i) a detailed description of the incident, including its severity and impact; (ii) the type of threat or root cause that is likely to have triggered the incident; (iii) applied and ongoing mitigation measures."
+          }
+        ]
+      }
+    ],
+    "C-IR-2": [
+      {
+        "link_id": "L8",
+        "duty_holder": "both (vendor reports and informs users; utility secures it by contract)",
+        "eu_status": "interpretive",
+        "us_status": "voluntary",
+        "interpretation": "NIS2 requires supply-chain security, and NIST asks for cybersecurity requirements in supplier contracts. The CRA applies to products placed on the EU market wherever the manufacturer is based, so a US vendor that follows only NIST must still report actively exploited vulnerabilities and inform impacted users. The contract clause is how the utility puts this into practice.",
+        "ai_duty_passages": "RMF-GOVERN-6.1",
+        "ai_duty_indirect_passages": "",
+        "cyber_control_passages": "NIS2-21-2-D;CSF-GV.SC-05;CRA-14-1;CRA-14-8",
+        "sources": [
+          {
+            "passage_id": "RMF-GOVERN-6.1",
+            "reference": "GOVERN 6.1",
+            "official_url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+            "text": "Policies and procedures are in place that address AI risks associated with third-party entities, including risks of infringement of a third-party’s intellectual property or other rights."
+          },
+          {
+            "passage_id": "NIS2-21-2-D",
+            "reference": "Article 21(2)(d)",
+            "official_url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj",
+            "text": "(d) supply chain security, including security-related aspects concerning the relationships between each entity and its direct suppliers or service providers;"
+          },
+          {
+            "passage_id": "CSF-GV.SC-05",
+            "reference": "GV.SC-05",
+            "official_url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+            "text": "Requirements to address cybersecurity risks in supply chains are established, prioritized, and integrated into contracts and other types of agreements with suppliers and other relevant third parties"
+          },
+          {
+            "passage_id": "CRA-14-1",
+            "reference": "Article 14(1)",
+            "official_url": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj",
+            "text": "1. A manufacturer shall notify any actively exploited vulnerability contained in the product with digital elements that it becomes aware of simultaneously to the CSIRT designated as coordinator, in accordance with paragraph 7 of this Article, and to ENISA. The manufacturer shall notify that actively exploited vulnerability via the single reporting platform established pursuant to Article 16."
+          },
+          {
+            "passage_id": "CRA-14-8",
+            "reference": "Article 14(8)",
+            "official_url": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj",
+            "text": "8. After becoming aware of an actively exploited vulnerability or a severe incident having an impact on the security of the product with digital elements, the manufacturer shall inform the impacted users of the product with digital elements, and where appropriate all users, of that vulnerability or incident and, where necessary, of any risk mitigation and corrective measures that the users can deploy to mitigate the impact of that vulnerability or incident, where appropriate in a structured, machine-readable format that is easily automatically processable. Where the manufacturer fails to inform the users of the product with digital elements in a timely manner, the notified CSIRTs designated as coordinators may provide such information to the users when considered to be proportionate and necessary for preventing or mitigating the impact of that vulnerability or incident."
+          }
+        ]
+      }
+    ]
+  }
+}

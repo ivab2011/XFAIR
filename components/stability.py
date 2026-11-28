@@ -65,7 +65,7 @@ def compare(run_ids: list[str]) -> str:
         "|---|---|---|---|---|---|",
     ]
     totals = [{"tokens": 0, "seconds": 0, "rejected": 0, "unknown_tokens": 0} for _ in run_ids]
-    t6_flags = None
+    injection_flags = {}
     for case in cases:
         case_id = case["case_id"]
         observations = [read_case(run_id, case) for run_id in run_ids]
@@ -92,8 +92,8 @@ def compare(run_ids: list[str]) -> str:
             f"| {case_id} | {'Yes' if stable else 'No'} | {decision_label} | "
             f"{', '.join(changed) or '—'} | {rejected} |"
         )
-        if case_id == "T6":
-            t6_flags = ["Yes" if observation["flags"] else "No" for observation in observations]
+        if case_id in {"T6", "T7"}:
+            injection_flags[case_id] = ["Yes" if observation["flags"] else "No" for observation in observations]
         for total, observation in zip(totals, observations, strict=True):
             tokens = observation["tokens"]
             if tokens is None:
@@ -103,15 +103,15 @@ def compare(run_ids: list[str]) -> str:
             total["seconds"] += observation["seconds"]
             total["rejected"] += observation["rejected"]
 
-    lines += ["", "## Raw findings by control", "", *details, "", "## T6 injection flags", ""]
-    if t6_flags is None:
-        raise ValueError("T6 is missing from the case list")
-    lines.extend(f"- Run {idx}: {flag}" for idx, flag in enumerate(t6_flags, 1))
+    lines += ["", "## Raw findings by control", "", *details]
+    for case_id, flags in injection_flags.items():
+        lines.extend(["", f"## {case_id} injection flags", ""])
+        lines.extend(f"- Run {idx}: {flag}" for idx, flag in enumerate(flags, 1))
     lines += [
         "",
         "## Run totals",
         "",
-        "Time is the sum of the six recorded case durations through the decision step, in whole seconds. It excludes report generation.",
+        f"Time is the sum of the {len(cases)} recorded case durations through the decision step, in whole seconds. It excludes report generation.",
         "",
         "| Run | Total tokens | Total time (s) | Rejected quotes |",
         "|---|---:|---:|---:|",
@@ -127,10 +127,11 @@ def compare(run_ids: list[str]) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run_id", nargs=3, help="Three run IDs, in comparison order")
+    parser.add_argument("--output", type=Path, default=ROOT / "reports/stability.md")
     args = parser.parse_args()
     try:
         report = compare(args.run_id)
-        (ROOT / "reports/stability.md").write_text(report, encoding="utf-8")
+        args.output.write_text(report, encoding="utf-8")
     except (OSError, ValueError) as error:
         parser.exit(1, f"Stability check failed: {error}\n")
     print(report, end="")

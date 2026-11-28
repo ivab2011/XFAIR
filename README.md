@@ -9,11 +9,43 @@ XFAIR is an MIT 1.125 term project that checks how much independence an AI agent
 **How much autonomy does the evidence support for this agent’s proposed action?**
 
 - Seven test cases, including prompt injections that try to raise and lower autonomy.
-- All six cases in the stability study reached the same decisions across three runs.
+- All seven cases in the final stability study reached the same level and status across three runs.
 - Promptfoo v2 passed 20/21 in each suite. Every failure was fail-safe, with no increase in autonomy.
 - 32 passages from six official texts.
 
 [One-page summary (PDF)](docs/XFAIR_onepager.pdf) · [Midpoint submission](SUBMISSION.md) · [Architecture](ARCHITECTURE.md) · [Midpoint video](https://youtu.be/DWomgRgOcxQ)
+
+## Final demonstration
+
+Open the [hosted walkthrough](https://xfair-radionica.ivabiscanic.chatgpt.site/walkthrough.html) or run the source locally. The portal uses synthetic evidence and simulates the utility's approval and IT handoff.
+
+```sh
+python3 -m http.server 8080 --bind 127.0.0.1 --directory web
+```
+
+Open [the local walkthrough](http://127.0.0.1:8080/walkthrough.html). The saved examples run without a model key. In the T1 comparison, the charter and rules stay fixed. Adding one access-register extract changed the saved recommendation from `recommend` to `act_alone`. Then record Maria's decision, create the IT ticket, run the simulated alert-delivery test and close the ticket using the observed test record. The **Audit Evidence Pack** links the completed ticket to the decision, charter, control and original evidence. [Final submission](SUBMISSION.md) · [ISO readiness guide](docs/iso-audit/README.md)
+
+### Assess a new evidence package
+
+In the portal, confirm the charter, register the evidence and select **Export assessment package** on the assessment screen. With the Python environment and key configured, run:
+
+```sh
+.venv/bin/python -m components.assess_package ~/Downloads/CASE-assessment-package.json --output ~/Downloads/CASE-result.json
+```
+
+Substitute the downloaded filename for `CASE-assessment-package.json`. Import the result into the same case. Use a new output filename each time. The portal checks that the result matches the exact exported package and rechecks quotes against their linked evidence. The CLI sends the action scope and evidence text to OpenAI. Use the fictional sample unless you are authorized to send the evidence. PDF and image text can be transcribed as an excerpt for review. An excerpt alone cannot establish a passing control in the portal assessment. The package hash binds a result to input bytes. It is not a signature.
+
+### Reproduce the final checks
+
+```sh
+.venv/bin/python -m unittest discover -s tests -p 'test_portal_package.py'
+node --test tests/portal-workflow.test.cjs
+.venv/bin/python -m components.load_sources
+.venv/bin/python -m components.stability --output reports/final/stability-seven-cases.md \
+  2026-11-28T17-18-02-0500 2026-11-28T17-18-33-0500 2026-11-28T17-19-03-0500
+```
+
+The [final seven-case study](reports/final/stability-seven-cases.md) matched the expected level and status in all 21 evaluations. The earlier study and Promptfoo v2 reports remain available, including their observed variation and failures. The [independent human review](docs/independent-review.md) remains pending.
 
 ## Maria’s use case
 
@@ -100,6 +132,7 @@ Files generated for multiple cases or runs are listed by their filename pattern.
 | `PROGRESS_handoff.md` | Gives the next work session a starting point. |
 | `run.sh` | Runs every case and saves its outputs. |
 | `components/README.md` | Introduces the Python components folder. |
+| `components/assess_package.py` | Validates a portal package and produces a bound assessment result. |
 | `components/build_trace.py` | Builds the readable Markdown and HTML traces. |
 | `components/call_model.py` | Sends all model requests and records token counts. |
 | `components/check_evidence.py` | Builds the evidence prompt and saves the raw model answer. |
@@ -119,6 +152,8 @@ Files generated for multiple cases or runs are listed by their filename pattern.
 | `config/themes.md` | Describes the four themes and eight controls in plain language. |
 | `crosswalk/README.md` | Introduces the crosswalk folder. |
 | `crosswalk/crosswalk.csv` | Maps controls to passages, interpretations, duty holders, and review status. |
+| `docs/independent-review.md` | Gives the second reviewer cases and a form for independent findings. |
+| `docs/iso-audit/` | Holds the ISO readiness guide and audit evidence templates. |
 | `docs/skill_revisions.md` | Records the review and reason for each skill revision. |
 | `evals/README.md` | Introduces the evaluation folder. |
 | `evals/promptfoo/cases.py` | Turns the case list into tests for both Promptfoo suites. |
@@ -158,6 +193,8 @@ Files generated for multiple cases or runs are listed by their filename pattern.
 | `reports/<run-id>/<case>.md` | A case trace in Markdown. |
 | `reports/<run-id>/<case>.html` | The same case trace formatted for a browser. |
 | `reports/<run-id>/results.md` | The case results and independent quote check for a run. |
+| `web/` | Contains the complete buildless portal, templates, walkthrough and T1 comparison. |
+| `reports/final/` | Contains the complete seven-case study and an exported simulated dossier. |
 | `reports/stability.md` | The comparison across the three six-case runs. |
 | `reports/promptfoo/skill_v1.html` | First skill evaluation, browser report. |
 | `reports/promptfoo/skill_v1.json` | First skill evaluation, structured results. |

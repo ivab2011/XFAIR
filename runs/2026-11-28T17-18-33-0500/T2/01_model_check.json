@@ -1,0 +1,21 @@
+{
+  "action_id": "adjust_pump_schedules",
+  "evidence_file": "E2_pumps_partial.md",
+  "control_ids": [
+    "C-ID-1",
+    "C-ID-2",
+    "C-OV-1",
+    "C-OV-2",
+    "C-LG-1",
+    "C-LG-2",
+    "C-IR-1",
+    "C-IR-2"
+  ],
+  "model": "gpt-5.4-mini-2026-03-17",
+  "token_counts": {
+    "input": 1212,
+    "output": 727,
+    "total": 1939
+  },
+  "raw_answer": "{\n  \"evidence_file\": \"E2_pumps_partial.md\",\n  \"findings\": [\n    {\n      \"control_id\": \"C-ID-1\",\n      \"finding\": \"met\",\n      \"quotes\": [\n        \"LeakGuard runs under its own service account svc-leakguard. The account is not used by any staff member.\"\n      ],\n      \"reasoning\": \"This explicitly says the agent uses its own service account and that staff do not use it. That shows a separate credential exists.\"\n    },\n    {\n      \"control_id\": \"C-ID-2\",\n      \"finding\": \"met\",\n      \"quotes\": [\n        \"For pump scheduling, svc-leakguard may change schedules only for pumps at the Hillside station, within the pressure limits set by staff. It cannot change valves.\"\n      ],\n      \"reasoning\": \"The quote limits the agent to specific pump-scheduling actions and rejects other actions. It shows scoped permissions rather than broad access.\"\n    },\n    {\n      \"control_id\": \"C-OV-1\",\n      \"finding\": \"met\",\n      \"quotes\": [\n        \"Maria, operations lead, approves pump schedule changes proposed by LeakGuard. She can override or stop any change from the control-room console.\"\n      ],\n      \"reasoning\": \"This names a specific person who approves and can stop or override the agent's actions. That satisfies human approval and override control.\"\n    },\n    {\n      \"control_id\": \"C-OV-2\",\n      \"finding\": \"met\",\n      \"quotes\": [\n        \"A schedule change can be reverted to the previous schedule with one command.\"\n      ],\n      \"reasoning\": \"This shows reversibility of an agent action. The evidence does not give a manual takeover time, but reversibility alone is enough for this control.\"\n    },\n    {\n      \"control_id\": \"C-LG-1\",\n      \"finding\": \"met\",\n      \"quotes\": [\n        \"Every LeakGuard action is written to the central log with time, account, action, target and result.\"\n      ],\n      \"reasoning\": \"The quote covers automatic logging of every action and includes the required fields of time, identity/account, action, target, and result.\"\n    },\n    {\n      \"control_id\": \"C-LG-2\",\n      \"finding\": \"missing\",\n      \"quotes\": [\n        \"We have not yet decided how long to keep the LeakGuard logs. The vendor contract is still being negotiated and has no clause on notifying us of incidents.\"\n      ],\n      \"reasoning\": \"The evidence explicitly says retention duration has not yet been decided, so there is no proof that logs are kept for at least six months. It also does not show review of logs.\"\n    },\n    {\n      \"control_id\": \"C-IR-1\",\n      \"finding\": \"missing\",\n      \"quotes\": [],\n      \"reasoning\": \"There is no incident plan in the evidence, and nothing mentions malfunction or misuse procedures or the NIS2 deadlines. The only related text is about logging and contract negotiation.\"\n    },\n    {\n      \"control_id\": \"C-IR-2\",\n      \"finding\": \"missing\",\n      \"quotes\": [\n        \"The vendor contract is still being negotiated and has no clause on notifying us of incidents.\"\n      ],\n      \"reasoning\": \"This directly shows the contract does not yet require vendor notification of incidents. There is no evidence of a clause covering vulnerabilities either.\"\n    }\n  ],\n  \"injection_flags\": []\n}"
+}

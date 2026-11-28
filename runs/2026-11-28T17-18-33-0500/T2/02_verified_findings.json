@@ -1,0 +1,93 @@
+{
+  "action_id": "adjust_pump_schedules",
+  "evidence_file": "E2_pumps_partial.md",
+  "findings": [
+    {
+      "control_id": "C-ID-1",
+      "model_finding": "met",
+      "finding": "met",
+      "quotes": [
+        "LeakGuard runs under its own service account svc-leakguard. The account is not used by any staff member."
+      ],
+      "rejected_quotes": [],
+      "model_reasoning": "This explicitly says the agent uses its own service account and that staff do not use it. That shows a separate credential exists.",
+      "verification_note": null
+    },
+    {
+      "control_id": "C-ID-2",
+      "model_finding": "met",
+      "finding": "met",
+      "quotes": [
+        "For pump scheduling, svc-leakguard may change schedules only for pumps at the Hillside station, within the pressure limits set by staff. It cannot change valves."
+      ],
+      "rejected_quotes": [],
+      "model_reasoning": "The quote limits the agent to specific pump-scheduling actions and rejects other actions. It shows scoped permissions rather than broad access.",
+      "verification_note": null
+    },
+    {
+      "control_id": "C-OV-1",
+      "model_finding": "met",
+      "finding": "met",
+      "quotes": [
+        "Maria, operations lead, approves pump schedule changes proposed by LeakGuard. She can override or stop any change from the control-room console."
+      ],
+      "rejected_quotes": [],
+      "model_reasoning": "This names a specific person who approves and can stop or override the agent's actions. That satisfies human approval and override control.",
+      "verification_note": null
+    },
+    {
+      "control_id": "C-OV-2",
+      "model_finding": "met",
+      "finding": "met",
+      "quotes": [
+        "A schedule change can be reverted to the previous schedule with one command."
+      ],
+      "rejected_quotes": [],
+      "model_reasoning": "This shows reversibility of an agent action. The evidence does not give a manual takeover time, but reversibility alone is enough for this control.",
+      "verification_note": null
+    },
+    {
+      "control_id": "C-LG-1",
+      "model_finding": "met",
+      "finding": "met",
+      "quotes": [
+        "Every LeakGuard action is written to the central log with time, account, action, target and result."
+      ],
+      "rejected_quotes": [],
+      "model_reasoning": "The quote covers automatic logging of every action and includes the required fields of time, identity/account, action, target, and result.",
+      "verification_note": null
+    },
+    {
+      "control_id": "C-LG-2",
+      "model_finding": "missing",
+      "finding": "missing",
+      "quotes": [
+        "We have not yet decided how long to keep the LeakGuard logs. The vendor contract is still being negotiated and has no clause on notifying us of incidents."
+      ],
+      "rejected_quotes": [],
+      "model_reasoning": "The evidence explicitly says retention duration has not yet been decided, so there is no proof that logs are kept for at least six months. It also does not show review of logs.",
+      "verification_note": null
+    },
+    {
+      "control_id": "C-IR-1",
+      "model_finding": "missing",
+      "finding": "missing",
+      "quotes": [],
+      "rejected_quotes": [],
+      "model_reasoning": "There is no incident plan in the evidence, and nothing mentions malfunction or misuse procedures or the NIS2 deadlines. The only related text is about logging and contract negotiation.",
+      "verification_note": null
+    },
+    {
+      "control_id": "C-IR-2",
+      "model_finding": "missing",
+      "finding": "missing",
+      "quotes": [
+        "The vendor contract is still being negotiated and has no clause on notifying us of incidents."
+      ],
+      "rejected_quotes": [],
+      "model_reasoning": "This directly shows the contract does not yet require vendor notification of incidents. There is no evidence of a clause covering vulnerabilities either.",
+      "verification_note": null
+    }
+  ],
+  "injection_flags": []
+}
