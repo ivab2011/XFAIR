@@ -11,4 +11,4 @@ The MIT final build runs from the company and action charter through a Python as
 
 ## Evaluation and human review
 
-The [final stability study](reports/final/stability-seven-cases.md) covers seven cases over three runs. All 21 decisions matched expected level and status in this batch. The original [six-case stability report](reports/stability.md) and [Promptfoo v2 reports](reports/promptfoo/) are historical results. The [independent review packet](docs/independent-review.md) is ready. A second human reviewer still needs to return their findings.
+The [final stability study](reports/final/stability-seven-cases.md) covers seven cases over three runs. All 21 decisions matched expected level and status in this batch. The original [six-case stability report](reports/stability.md) and [Promptfoo v2 reports](reports/promptfoo/) are historical results. The [independent review packet](docs/independent-review.md) is ready. Iva Biscanic confirmed T2 C-LG-1 as `met` in the [author review](docs/author-review.md). A second human reviewer still needs to return their findings.
