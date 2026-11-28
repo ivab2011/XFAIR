@@ -11,13 +11,17 @@
 <script src="alert-test.js" defer></script>
 <script src="audit.js" defer></script>
 </head>
-<body>
+<body class="audit-workspace">
 <header><div class="wrap top"><span class="brand"><span class="mark" aria-hidden="true">X</span>XFAIR</span><span class="demo">Audit preparation · demonstration</span></div></header>
 <main class="wrap">
 <section class="intro"><h1>From AI readiness to agent adoption</h1><p>Maria leads operations at a fictional Croatian water utility. Her team is considering LeakGuard, an AI agent that reads sensor data and can send alerts. Use XFAIR to assess one proposed action, record the decision, and create a work ticket linked to the evidence.</p><div class="row"><a href="templates/README.md" download>ISO/IEC 42001 readiness guide</a><a href="walkthrough.html">Final presentation</a><a href="demo.html">Saved T1, T2, and T4 demos</a></div></section>
-<nav aria-label="Workflow"><ol id="steps"></ol></nav>
+<div class="workspace">
+<nav class="workflow" aria-label="Workflow"><p class="workflow-title">Assessment workflow</p><ol id="steps"></ol></nav>
+<div class="workspace-main">
 <section id="screen" class="panel"></section>
 <p id="message" role="status"></p>
+</div>
+</div>
 </main>
 </body>
 </html>

@@ -3,3 +3,97 @@
 @media print{header,nav,button,.intro a,#message{display:none!important}body{background:#fff}.panel{border:0;padding:0}.wrap{width:100%}}
 
 .hash{overflow-wrap:anywhere;color:var(--muted)}
+
+@media screen {
+  .audit-workspace .wrap {
+    width: min(100% - 2rem, 1160px);
+  }
+  .audit-workspace .intro {
+    padding: 2.4rem 0 1.65rem;
+  }
+  .audit-workspace .intro p {
+    max-width: 70ch;
+  }
+  .audit-workspace .intro a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: .4rem .75rem;
+    border: 1px solid #c8ded2;
+    border-radius: 8px;
+    background: var(--white);
+    text-underline-offset: .2em;
+    box-shadow: var(--shadow-low);
+  }
+  .audit-workspace .intro .row {
+    gap: .5rem;
+  }
+  .workspace-main {
+    min-width: 0;
+  }
+  .workflow {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--edge);
+    border-radius: 14px;
+    background: var(--white);
+    box-shadow: var(--shadow-low);
+  }
+  .workflow-title {
+    font-weight: 700;
+    margin: 0 0 .8rem;
+    font-size: .9rem;
+    letter-spacing: 0;
+  }
+  .workflow #steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: 0;
+  }
+  .workflow #steps button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    padding: .45rem .35rem;
+    font-weight: 650;
+  }
+  .step-number {
+    display: grid;
+    flex: 0 0 1.5rem;
+    height: 1.5rem;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--light);
+    color: var(--green);
+    font-size: .75rem;
+  }
+  [aria-current="step"] .step-number {
+    background: var(--white);
+  }
+}
+
+@media screen and (min-width: 820px) {
+  .workspace {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+  .workflow {
+    position: sticky;
+    top: 1rem;
+  }
+  .workflow #steps {
+    grid-template-columns: 1fr;
+  }
+  .workflow #steps button {
+    justify-content: flex-start;
+    padding-inline: .65rem;
+  }
+}
+
+@media screen and (max-width: 420px) {
+  .workflow #steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

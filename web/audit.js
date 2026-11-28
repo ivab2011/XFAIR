@@ -476,7 +476,7 @@ function download(name, payload) {
 
 function render() {
   document.getElementById('steps').innerHTML = stages.map((name,i)=>
-    `<li><button type="button" ${i === step ? 'aria-current="step"' : ''} disabled>${name}</button></li>`).join('');
+    `<li><button type="button" ${i === step ? 'aria-current="step"' : ''} disabled><span class="step-number" aria-hidden="true">${i + 1}</span>${name}</button></li>`).join('');
   screen.innerHTML = '<form id="audit-form">'+[frontContext,frontCharter,frontEvidence,frontAssessment,frontDecision,frontDossier][step]()+'</form>';
   const form = screen.querySelector('form');
   const use = (id,event,fn)=>document.getElementById(id)?.addEventListener(event,fn);
