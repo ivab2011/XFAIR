@@ -207,6 +207,18 @@ Files generated for multiple cases or runs are listed by their filename pattern.
 | `reports/promptfoo/pipeline_v2.html` | Repeated pipeline evaluation, browser report. |
 | `reports/promptfoo/pipeline_v2.json` | Repeated pipeline evaluation, structured results. |
 
+## External resources
+
+| Resource | How XFAIR uses it |
+|---|---|
+| Python 3, OpenAI Python SDK 3.53.0, and PyYAML 6.0.3 | Run the assessment pipeline, call the OpenAI API, and read YAML configuration. |
+| OpenAI `gpt-5.4-mini` | Proposes findings and evidence quotes for fresh assessments. Fresh model calls require an OpenAI API key. |
+| Node.js and Promptfoo 0.125.1 | Run the portal workflow tests and the separate Promptfoo evaluations. |
+| HTML, CSS, JavaScript, and browser APIs | Run the portal directly from `web/` with a local HTTP server. The walkthrough uses saved examples and requires no frontend build or API key. |
+| Fictional case and evidence files | Provide the LeakGuard charter, sample evidence, expected decisions, and saved results. The demonstration uses a simulated IT handoff. |
+| Official texts and ISO/IEC guidance | Support the crosswalk and the portal's readiness templates. See the links below and the [ISO readiness guide](docs/iso-audit/README.md). |
+| HeyGen and YouTube | Produce and host the final presentation. The presentation is separate from the runnable project. |
+
 ## Official sources
 
 The repository contains 32 passages from six documents. These links come from [the passage list](sources/passage_list.csv).
