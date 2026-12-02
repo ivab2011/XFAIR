@@ -1,10 +1,10 @@
 # Progress handoff
 
-The MIT final build runs from the company and action charter through a Python assessment to a simulated work ticket and Audit Evidence Pack. Start with the [final submission](SUBMISSION.md) and [README](README.md). The GitHub source includes the portal, templates, sample inputs, saved results, and offline checks.
+The MIT final build runs from the company and action charter through a Python assessment to a simulated work ticket and Audit Evidence Pack. Start with the [final submission](SUBMISSION.md), [README](README.md), or [final video](https://youtu.be/RROI8ncMYx8). The GitHub source includes the portal, templates, sample inputs, saved results, and offline checks.
 
 ## Reproduce the demonstration
 
-1. Open the [final walkthrough](https://xfair-radionica.ivabiscanic.chatgpt.site/walkthrough.html) or serve `web/` locally as described in the README.
+1. Open the [public walkthrough](https://xfair-radionica.ivabiscanic.chatgpt.site/walkthrough) without signing in, or serve `web/` locally as described in the README.
 2. Compare T1 before and after adding the IT access register. The saved Python runs changed from `recommend` to `act_alone` on the same charter and rules.
 3. Accept the simulated recommendation, create the Utility IT ticket, run the simulated alert test, and close it against the passing record. Inspect the [exported sample dossier](reports/final/T1-demo-dossier.json).
 4. For a fresh assessment, export the case on the portal's assessment screen. Run `components.assess_package` and import the matching result. The saved demonstration is available without credentials.

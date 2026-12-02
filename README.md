@@ -13,11 +13,11 @@ XFAIR is an MIT 1.125 term project that checks how much independence an AI agent
 - Promptfoo v2 passed 20/21 in each suite. Every failure was fail-safe, with no increase in autonomy.
 - 32 passages from six official texts.
 
-[Final submission](SUBMISSION.md#final-results-and-demonstration) · [Architecture](ARCHITECTURE.md) · [One-page summary (PDF)](docs/XFAIR_onepager.pdf) · [Midpoint video](https://youtu.be/DWomgRgOcxQ)
+[Final submission](SUBMISSION.md) · [Final video](https://youtu.be/RROI8ncMYx8) · [Public portal](https://xfair-radionica.ivabiscanic.chatgpt.site) · [Architecture](ARCHITECTURE.md) · [One-page summary (PDF)](docs/XFAIR_onepager.pdf)
 
 ## Final demonstration
 
-Watch the [final presentation on YouTube](https://youtu.be/RROI8ncMYx8). For a focused interactive demonstration, run the walkthrough locally. The portal uses synthetic evidence and simulates the utility's approval and IT handoff.
+Watch the [final presentation on YouTube](https://youtu.be/RROI8ncMYx8) or open the [public walkthrough](https://xfair-radionica.ivabiscanic.chatgpt.site/walkthrough). You can also run the walkthrough locally using the commands below. The portal uses synthetic evidence and simulates the utility's approval and IT handoff.
 
 ```sh
 git clone https://github.com/ivab2011/XFAIR.git

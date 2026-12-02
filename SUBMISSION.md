@@ -1,4 +1,6 @@
-# XFAIR project overview
+# XFAIR final project submission
+
+[Source code and setup](README.md) · [Final presentation](https://youtu.be/RROI8ncMYx8) · [Public portal](https://xfair-radionica.ivabiscanic.chatgpt.site) · [Interactive walkthrough](https://xfair-radionica.ivabiscanic.chatgpt.site/walkthrough)
 
 ## Final project direction
 
