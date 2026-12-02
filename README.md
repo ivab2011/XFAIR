@@ -17,7 +17,7 @@ XFAIR is an MIT 1.125 term project that checks how much independence an AI agent
 
 ## Final demonstration
 
-Download the [final presentation video (MP4, 6:23)](https://github.com/ivab2011/XFAIR/releases/download/final-term-project/XFAIR-Final-Demonstration.mp4) from the [GitHub release](https://github.com/ivab2011/XFAIR/releases/tag/final-term-project). For a focused interactive demonstration, run the walkthrough locally. The portal uses synthetic evidence and simulates the utility's approval and IT handoff.
+Watch the [final presentation on YouTube](https://youtu.be/RROI8ncMYx8). For a focused interactive demonstration, run the walkthrough locally. The portal uses synthetic evidence and simulates the utility's approval and IT handoff.
 
 ```sh
 git clone https://github.com/ivab2011/XFAIR.git

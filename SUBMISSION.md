@@ -44,7 +44,7 @@ Every observed evaluation failure was fail-safe in terms of autonomy. Both faile
 
 The demo focuses on one action from charter to closed IT ticket. Its final view traces the implementation record back through the human decision, assessment, control and original evidence. The operation and approvals are simulated, and the pack supports ISO audit preparation within the company's wider system. The incident clocks view, tracker, live ticket delivery, and runtime enforcement are outside this final demonstration.
 
-[Final presentation video (MP4, 6:23)](https://github.com/ivab2011/XFAIR/releases/download/final-term-project/XFAIR-Final-Demonstration.mp4) · [Run the interactive walkthrough locally](README.md#final-demonstration) · [Presenter notes](docs/final-demo.md)
+[Final presentation on YouTube](https://youtu.be/RROI8ncMYx8) · [Run the interactive walkthrough locally](README.md#final-demonstration) · [Presenter notes](docs/final-demo.md)
 
 ## Midpoint materials
 
